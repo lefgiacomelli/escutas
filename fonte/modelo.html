@@ -63,7 +63,7 @@ textarea{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;bac
 .busca::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .filtros{display:flex;gap:8px;margin-top:8px}
 .filtros select{flex:1;min-width:0;min-height:44px;border:0;border-radius:12px;padding:0 28px 0 14px;font-size:17px;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23808086' stroke-width='1.8'/%3E%3C/svg%3E") right 12px center/11px no-repeat}
-#chama svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#chama{padding:0 13px;color:var(--cor)}
+#chama svg,#sorteia svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#chama,#sorteia{padding:0 13px;color:var(--cor)}#sorteia svg{stroke-width:1.8;stroke-linejoin:round}
 #itens section{padding-top:20px}
 #itens h2,#favoritas h2{position:sticky;top:var(--alto,0px);z-index:2;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 -20px;padding:calc(env(safe-area-inset-top) + 12px) 20px 11px;background:var(--faixa);font:400 19px/1.3 var(--d)}
 .aberto #itens h2{padding-top:12px}
@@ -109,7 +109,7 @@ dialog h2{font:400 22px/1.3 var(--d)}dialog p{margin:8px 0 14px}dialog .bt{width
   <div id="itens"></div><p id="vazio" class="vazio" hidden>Nenhuma obra com esses filtros.</p>
   </div>
   <div id="favoritas" role="tabpanel" aria-labelledby="abaFav" hidden></div>
-  <div id="pe" class="barra"><div><button id="segue" class="bt cheio largo" type="button"></button><button id="chama" class="bt" type="button" aria-label="Buscar e filtrar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div></div>
+  <div id="pe" class="barra"><div><button id="segue" class="bt cheio largo" type="button"></button><button id="sorteia" class="bt" type="button" aria-label="Sortear uma obra não ouvida"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.300 4-3M13.500 10c1-1.700 2.200-3 4-3H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button><button id="chama" class="bt" type="button" aria-label="Buscar e filtrar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div></div>
 </main>
 <dialog id="bk" aria-labelledby="bkt"><h2 id="bkt">Backup</h2>
   <p id="bkm" role="status"></p>
@@ -140,10 +140,14 @@ const ouvida=w=>!!marcas[w.k]?.v;
 function ajusta(w){const n=notas[w.k];if(!n)return;if(!n.g||(w.g||[]).some(g=>g.id===n.g)){n.fs=n.fs||(n.g?[n.g]:[]);return}
   const a=(w.g||[]).find(g=>norm(n.g).startsWith(norm(g.titulo)));if(a){n.g=a.id;n.fs=n.fs||[a.id]}else{n.f=[n.g,n.f].filter(Boolean).join('. ');n.g=''}}
 OBRAS.forEach(ajusta);grava(MARCAS,marcas);grava(NOTAS,notas);
-const autor=w=>({Monteverde:'Monteverdi',Schuetz:'Schütz',Pergolese:'Pergolesi','Orlandus Lassus':'Lassus'})[w.c]||w.c.replace(/\s*†/,'');
-const titulo=w=>w.t.replace(/\s*†/,'');
+/* Os dados guardam a grafia do livro; a tela mostra a de hoje. A busca aceita as duas. */
+const NOMES={"Monteverde":"Monteverdi","Schuetz":"Schütz","Pergolese":"Pergolesi","Orlandus Lassus":"Lassus","Janácek":"Janáček","Dvorak":"Dvořák","Traëtta":"Traetta","Josquin Des Près":"Josquin des Prez"},
+GRAFIA={"Matthaeuspassion":"Matthäuspassion","Bekuemmernis":"Bekümmernis","Orgelbuechlein":"Orgelbüchlein","gewuenschte":"gewünschte","Clavieruebung":"Clavierübung","Wurttemberg":"Württemberg","musikalisch Opfer":"musikalische Opfer","Entfuehrung":"Entführung","Zauberfloete":"Zauberflöte","Schoepfung":"Schöpfung","Erlkoenig":"Erlkönig","Freischuetz":"Freischütz","schoene Muellerin":"schöne Müllerin","Phantasiestuecke":"Phantasiestücke","Hollaender":"Holländer","Tannhaeuser":"Tannhäuser","Walkuere":"Walküre","Nuernberg":"Nürnberg","Goetterdaemmerung":"Götterdämmerung","Moerike":"Mörike","Verklaer":"Verklär","Gesaenge":"Gesänge","The Messias":"Messiah","Concerto italien":"Concerto italiano","pélerinage":"pèlerinage","Prèlude":"Prélude","Bolero":"Boléro","sinfoniques":"symphoniques","Prélude, Chorale":"Prélude, Choral","Microcosmus":"Mikrokosmos","Alegro Barbaro":"Allegro barbaro","Canções-Sérias":"Canções Sérias","op. 27, n. 2":"op. 27, n.º 2","Christoph Colomb":"Christophe Colomb","Von Deutscher":"Von deutscher","Chandos-Anthems":"Chandos Anthems","Galathea":"Galatea","Dido and Eneas":"Dido and Aeneas","Bachianas brasileiras":"Bachianas Brasileiras","n.º 5: “Do Novo mundo”":"n.º 9: “Do Novo Mundo”"," (data da publicação)":""};
+const limpo=s=>s.replace(/\s*[†‡]/g,''),autor=w=>NOMES[limpo(w.c)]||limpo(w.c);
+OBRAS.forEach(w=>w.titulo=Object.entries(GRAFIA).reduce((t,[a,b])=>t.replaceAll(a,b),limpo(w.t)));
+const titulo=w=>w.titulo;
 const app=u=>{const m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(album|track|artist)\/([A-Za-z0-9]+)/);return m?'spotify:'+m[1]+':'+m[2]:u};
-const procura=(w,g)=>'spotify:search:'+encodeURIComponent([autor(w),w.t.replace(/\(.*?\)|†/g,'').trim(),g?g.titulo:''].join(' ').trim());
+const procura=(w,g)=>'spotify:search:'+encodeURIComponent([autor(w),titulo(w).replace(/\(.*?\)/g,'').trim(),g?g.titulo:''].join(' ').trim());
 function marcar(w,v){marcas[w.k]={v,at:Date.now()};grava(MARCAS,marcas)}
 const favorita=(w,g)=>!!notas[w.k]?.fs?.includes(g.id);
 function favoritar(w,g){const n=notas[w.k]||={s:0,g:'',f:'',fs:[]};n.fs=favorita(w,g)?n.fs.filter(i=>i!==g.id):[...(n.fs||[]),g.id];n.g=n.fs[0]||'';
@@ -189,7 +193,7 @@ function botoes(){const w=atual,v=ouvida(w),s=seguinte(w);
   $('ant').disabled=!antes(w)}
 const antes=w=>base().filter(x=>OBRAS.indexOf(x)<OBRAS.indexOf(w)).pop();
 function mostraObra(w){atual=w;$('lista').hidden=true;$('obra').hidden=false;
-  $('epoca').textContent=EPOCAS[w.e[0]];$('titulo').textContent=titulo(w);$('titulo').className=w.t.length>34?'longo':'';$('autor').textContent=autor(w)+', '+w.y;const av=[w.aviso,w.estado==='triagem'?'Indicações iniciais, ainda por conferir.':''].filter(Boolean).join(' ');$('aviso').textContent=av;$('aviso').hidden=!av;
+  $('epoca').textContent=EPOCAS[w.e[0]];$('titulo').textContent=titulo(w);$('titulo').className=titulo(w).length>34?'longo':'';$('autor').textContent=autor(w)+', '+w.y;const av=[w.aviso,w.estado==='triagem'?'Indicações iniciais, ainda por conferir.':''].filter(Boolean).join(' ');$('aviso').textContent=av;$('aviso').hidden=!av;
   $('cartoes').replaceChildren(...(w.g||[]).map(g=>cartao(w,g)));
   if(!w.g&&!w.none){const c=el('article','g');const a=el('div','acoes');a.append(procurar(w));const t=el('div','nome');t.append(el('div',null,'Ainda sem gravação indicada.'),a);c.append(t);$('cartoes').append(c)}
   botoes();scrollTo(0,0)}
@@ -200,14 +204,14 @@ $('volta').onclick=()=>vai('');
 
 /* Lista */
 const linhas=new Map();
-OBRAS.forEach(w=>{const li=el('li'),ck=el('button','ck'),ir=el('button','ir');ck.type=ir.type='button';ck.innerHTML='<span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.7 3.7L13.5 4.5"/></svg></span>';ck.setAttribute('aria-label','Ouvida: '+w.t);
+OBRAS.forEach(w=>{const li=el('li'),ck=el('button','ck'),ir=el('button','ir');ck.type=ir.type='button';ck.innerHTML='<span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.7 3.7L13.5 4.5"/></svg></span>';ck.setAttribute('aria-label','Ouvida: '+titulo(w));
 ir.append(el('b',null,titulo(w)),el('span','leve',autor(w)+', '+w.y));ir.onclick=()=>vai(w.k);
-  ck.onclick=()=>{marcar(w,!ouvida(w));pinta(w);rodape()};li.append(ir,ck);linhas.set(w.k,{li,ck,ir,txt:norm(w.t+' '+w.c+' '+autor(w)+' '+w.y)})});
+  ck.onclick=()=>{marcar(w,!ouvida(w));pinta(w);rodape()};li.append(ir,ck);linhas.set(w.k,{li,ck,ir,txt:norm(titulo(w)+' '+w.t+' '+w.c+' '+autor(w)+' '+w.y)})});
 const secoes=ORDEM.map(e=>{const obras=OBRAS.filter(w=>w.e[0]===e),s=el('section'),t=el('h2',null,EPOCAS[e]),n=el('span'),o=el('ol');
   t.append(n);o.append(...obras.map(w=>linhas.get(w.k).li));s.append(t,o);return{s,n,obras}});
 $('itens').append(...secoes.map(x=>x.s));
 function pinta(w){const x=linhas.get(w.k),v=ouvida(w);x.ck.setAttribute('aria-pressed',v);x.ir.toggleAttribute('data-v',v)}
-function rodape(){const s=seguinte(null);$('segue').hidden=!s;if(s){$('segue').textContent='Continuar: '+titulo(s)}
+function rodape(){$('sorteia').disabled=!sorteaveis().length;const s=seguinte(null);$('segue').hidden=!s;if(s){$('segue').textContent='Continuar: '+titulo(s)}
   secoes.forEach(x=>x.n.textContent=x.obras.filter(ouvida).length+' de '+x.obras.length);
   const l=base();$('quantas').textContent=l.filter(ouvida).length+' de '+l.length+' ouvidas';$('limpa').hidden=!($('q').value||$('fe').value||$('fs').value)}
 /* Busca e filtros ficam guardados até a lupa chamar. */
@@ -220,6 +224,9 @@ function filtra(){const q=norm($('q').value.trim()),s=$('fs').value;let n=0;
   secoes.forEach(x=>x.s.hidden=x.obras.every(w=>linhas.get(w.k).li.hidden));$('vazio').hidden=!!n;rodape()}
 $('fe').append(new Option('Todos os períodos',''),...Object.entries(EPOCAS).map(([v,t])=>new Option(t,v)));
 $('fe').onchange=$('fs').onchange=()=>{filtra();scrollTo(0,0)};$('q').oninput=()=>{filtra();scrollTo(0,0)};
+/* Sorteia entre as não ouvidas que já têm gravação, dentro do período filtrado. */
+const sorteaveis=()=>base().filter(w=>w.g&&!ouvida(w));
+$('sorteia').onclick=()=>{const l=sorteaveis();if(l.length)vai(l[Math.floor(Math.random()*l.length)].k)};
 $('segue').onclick=()=>{const s=seguinte(null);if(s)vai(s.k)};
 /* Aba das gravações favoritas, pelos mesmos períodos da lista. */
 let aba='obras';
