@@ -2,85 +2,113 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Escutas Carpeaux</title>
-<link rel="apple-touch-icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Escutas">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-:root{--bg:#f4f5f3;--card:#fff;--ink:#17201d;--mute:#5d6a66;--line:#d8ddda;--acc:#1f5c4d;--on:#fff;--f:"Source Sans 3",system-ui,sans-serif;--d:"EB Garamond",Georgia,serif;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#101513;--card:#19211e;--ink:#e7ece9;--mute:#9aa8a3;--line:#2b3531;--acc:#6fc2a8;--on:#0d1513}}
+@font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(letras/alegreya-400-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(letras/alegreya-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Alegreya Sans';font-weight:500;font-display:swap;src:url(letras/alegreya-500-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Alegreya Sans';font-weight:500;font-display:swap;src:url(letras/alegreya-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url(letras/alegreya-700-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url(letras/alegreya-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Jost';font-weight:400 700;font-display:swap;src:url(letras/jost-400-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Jost';font-weight:400 700;font-display:swap;src:url(letras/jost-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Cada época tem uma cor: fundo, desenho, pontos, texto e a cor usada sobre a página. */
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1720;--mute:#655f6b;--line:#e4e1e7;--campo:#f4f2f5;--f:"Alegreya Sans",system-ui,sans-serif;--d:Jost,Futura,"Avenir Next",sans-serif}
+.renascenca{--g:#23409a;--s:#3454b6;--p:#f3c318;--t:#fff;--m:#23409a}
+.barroco{--g:#98182c;--s:#b32a3f;--p:#f7b5a6;--t:#fff;--m:#98182c}
+.classicismo{--g:#a9cbe2;--s:#8fb8d5;--p:#c9252b;--t:#14233a;--m:#2a678c}
+.romantismo{--g:#4a2351;--s:#62356b;--p:#f08a5d;--t:#fff;--m:#6b3576}
+.modernismo{--g:#f3c318;--s:#dfb000;--p:#c9252b;--t:#1b1720;--m:#846300}
+@media (prefers-color-scheme:dark){:root{--bg:#17141b;--ink:#f0edf2;--mute:#a8a1ae;--line:#352f3b;--campo:#241f29}
+.renascenca{--m:#93a9f2}.barroco{--m:#f28d98}.classicismo{--m:#a9cbe2}.romantismo{--m:#d0a3da}.modernismo{--m:#f3c318}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--f);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 var(--f);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 h1,h2,p,ol{margin:0;padding:0}ol{list-style:none}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.tela{max-width:640px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 108px)}
-.topo{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px}
-.linha{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
-.link{color:var(--acc);min-height:44px;font-weight:600}
-.leve{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
-.barra{position:fixed;z-index:3;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(env(safe-area-inset-bottom) + 10px)}
-.barra>div{max-width:608px;margin:0 auto;display:flex;gap:10px}
-.bt{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
-.bt.cheio{background:var(--acc);border-color:var(--acc);color:var(--on)}.bt.largo{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bt:disabled{opacity:.35}#marca{padding:0 6px}#ant,#prox{min-width:50px}@media(max-width:340px){.barra .bt{font-size:16px}.barra>div{gap:6px}}
-/* obra */
-#obra h1{font:600 32px/1.12 var(--d);margin:10px 0 4px;text-wrap:balance}
-#obra .quem{font-size:18px;color:var(--mute);margin-bottom:18px}
-.aviso{border-left:3px solid var(--line);padding-left:12px;color:var(--mute);font-size:16px;margin:0 0 18px}
-.g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-.g .cab{display:flex;gap:8px;align-items:flex-start}.g .cab>div{flex:1;min-width:0}
-.selo{display:block;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:2px}.selo.nao{color:var(--mute)}
-.g h2{font:600 18px/1.3 var(--f)}
-.fav{width:44px;height:44px;margin:-10px -10px 0 0;display:grid;place-items:center;color:var(--mute);flex:none}
-.fav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}.fav[aria-pressed="true"]{color:var(--acc)}.fav[aria-pressed="true"] svg{fill:currentColor}
-.g .com{margin-top:8px}
-.fontes{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);font-size:16px;color:var(--mute)}.fontes li{padding:4px 0}
-.fontes b{font-weight:400}.fontes a{color:var(--acc);text-underline-offset:3px}
-.acoes{display:flex;gap:8px;margin-top:14px}
-.acoes a{flex:1;display:grid;place-items:center;min-height:46px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--acc);color:var(--acc)}
-.acoes a.ouvir{background:var(--acc);color:var(--on)}
-label.nota{display:block;margin-top:22px;font-weight:600}
-textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;font-weight:400;resize:none;field-sizing:content;min-height:76px}
-#instala h1{font:600 32px/1.12 var(--d);margin:40px 0 18px}#instala ol{list-style:decimal;padding-left:24px;margin-top:16px}#instala li{padding:6px 0}#leva{margin-bottom:22px;width:100%}
+:focus-visible{outline:3px solid var(--m,var(--ink));outline-offset:2px}
+.tela{max-width:640px;margin:0 auto;padding:0 20px calc(env(safe-area-inset-bottom) + 112px)}
+.leve,.fontes{color:var(--mute);font-variant-numeric:lining-nums}
+.barra{position:fixed;z-index:3;left:0;right:0;bottom:0;background:var(--bg);padding:10px 20px calc(env(safe-area-inset-bottom) + 12px);box-shadow:0 -1px var(--line)}
+.barra>div{max-width:600px;margin:0 auto;display:flex;gap:10px}
+.bt{min-height:52px;min-width:52px;border-radius:26px;background:var(--campo);padding:0 18px;font:500 18px/1.1 var(--d)}
+.bt.cheio{background:var(--g,var(--ink));color:var(--t,var(--bg))}.bt.largo{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt:disabled{opacity:.35}#marca{padding:0 6px}
+/* obra: a capa */
+.capa{position:relative;isolation:isolate;overflow:hidden;margin:0 -20px 28px;padding:calc(env(safe-area-inset-top) + 6px) 20px 24px;min-height:min(46vh,380px);display:flex;flex-direction:column;background:var(--g);color:var(--t)}
+.capa svg{position:absolute;z-index:-1;height:138%;right:-11%;top:-17%;fill:var(--s)}.capa svg g{fill:var(--p)}
+.capa .linha{display:flex;align-items:center;justify-content:space-between;min-height:44px;font:500 17px var(--d);font-variant-numeric:tabular-nums}
+.capa button{min-height:44px;padding-right:16px}
+.capa h1{margin-top:auto;padding-top:56px;font:600 40px/1.04 var(--d);letter-spacing:-.015em;text-wrap:balance;overflow-wrap:break-word;hyphens:auto;padding-right:20px}
+.capa h1.longo{font-size:31px;line-height:1.1}
+.capa .quem{margin-top:10px;font:400 20px/1.3 var(--d)}
+@media(min-width:640px){.capa{border-radius:0 0 28px 28px}}
+.aviso{color:var(--mute);margin:0 0 24px}
+/* gravações */
+.g{padding-bottom:26px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.selo{display:block;font:500 16px/1.3 var(--d);color:var(--m);margin-bottom:4px}.selo.nao{color:var(--mute)}
+.g h2{font:600 21px/1.2 var(--d);letter-spacing:-.005em;text-wrap:balance}.g.um h2{font-size:27px;line-height:1.12}
+.g .com{margin-top:10px}
+.fontes{margin-top:10px;font-size:17px;color:var(--mute)}.fontes li{padding:3px 0}
+.fontes b{font-weight:500}.fontes a{color:var(--m);font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.acoes a{display:inline-flex;align-items:center;gap:10px;min-height:46px;border-radius:23px;padding:0 20px 0 16px;text-decoration:none;font:500 17px/1 var(--d);background:var(--campo);color:var(--ink)}
+.acoes a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.acoes a:not(:nth-last-child(2):first-child){padding:0 14px 0 12px;gap:7px;font-size:16px}
+.acoes a:only-child{padding:0 20px 0 16px;gap:10px;font-size:17px}
+.acoes a.ouvir{background:var(--g);color:var(--t)}.acoes a.ouvir svg{fill:currentColor;stroke:none}
+.fav{width:46px;height:46px;margin-left:auto;display:grid;place-items:center;color:var(--mute)}
+.fav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7}.fav[aria-pressed="true"]{color:var(--m)}.fav[aria-pressed="true"] svg{fill:currentColor}
+label.nota{display:block;font:500 18px var(--d)}
+textarea{display:block;width:100%;margin-top:8px;border:0;border-radius:14px;background:var(--campo);padding:12px 14px;font:400 18px/1.4 var(--f);resize:none;field-sizing:content;min-height:80px}
 /* lista */
-#lista h1{font:600 28px/1.1 var(--d)}
-.busca{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}
+.topo{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -20px;padding:calc(env(safe-area-inset-top) + 10px) 20px 12px}
+.marca{display:flex;align-items:center;gap:10px;min-height:48px}.marca>svg{width:40px;height:40px;border-radius:10px;flex:none}
+.marca h1{flex:1;font:600 25px/1 var(--d);letter-spacing:-.015em}.marca button{min-height:44px;font:500 17px var(--d);padding-left:8px}
+.busca{width:100%;min-height:46px;border:0;border-radius:23px;background:var(--campo);padding:0 18px;margin-top:8px;appearance:none;-webkit-appearance:none}
 .filtros{display:flex;gap:8px;margin-top:8px}
-.filtros select{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 8px;font-size:16px}
-.filtros select.ativo{border-color:var(--acc);color:var(--acc);font-weight:600}
+.filtros select{flex:1;min-width:0;min-height:42px;border:0;border-radius:21px;padding:0 30px 0 16px;font:500 16px var(--d);text-overflow:ellipsis;appearance:none;-webkit-appearance:none;background:var(--campo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23857d8c' stroke-width='2'/%3E%3C/svg%3E") right 14px center/11px no-repeat}
+.filtros select.ativo{background-color:var(--g,var(--ink));color:var(--t,var(--bg))}
+.trilho{display:flex;gap:3px;height:10px;margin:8px 0 6px}.trilho i{display:block;background:color-mix(in srgb,var(--m) 22%,var(--bg));border-radius:5px;overflow:hidden}.trilho b{display:block;height:100%;background:var(--m)}
 #itens li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
-.ck{width:46px;flex:none;display:grid;place-items:center;margin-left:-10px}
-.ck span{width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-size:15px;font-weight:700;color:transparent}
-.ck[aria-pressed="true"] span{background:var(--acc);border-color:var(--acc);color:var(--on)}
-.ir{flex:1;min-width:0;text-align:left;padding:11px 0 12px 4px}
-.ir b{display:block;font:500 20px/1.2 var(--d)}.ir[data-v] b{color:var(--mute)}
+.ck{width:50px;flex:none;display:grid;place-items:center;justify-content:start}
+.ck span{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--m);display:grid;place-items:center;color:transparent}
+.ck svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ck[aria-pressed="true"] span{background:var(--m);color:var(--bg)}
+.ir{flex:1;min-width:0;text-align:left;padding:13px 0 14px}
+.ir b{display:block;font:500 19px/1.2 var(--d)}.ir[data-v] b{color:var(--mute)}
 .vazio{padding:32px 0;color:var(--mute)}
-dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(92vw,440px);padding:20px}dialog::backdrop{background:rgb(0 0 0/.45)}
-dialog h2{font:600 24px/1.2 var(--d)}dialog p{margin:8px 0 14px}dialog .bt{width:100%;margin-top:8px}
-#falha{background:var(--ink);color:var(--bg);padding:12px 16px;position:sticky;top:0;z-index:4}
+dialog{border:0;border-radius:26px;background:var(--bg);color:var(--ink);width:min(92vw,440px);padding:24px}dialog::backdrop{background:rgb(27 23 32/.6)}
+dialog h2{font:600 28px/1.1 var(--d)}dialog p{margin:8px 0 14px}dialog .bt{width:100%;margin-top:10px}
+#instala>svg{width:96px;height:96px;border-radius:22px;margin:56px 0 20px}#instala h1{font:600 38px/1.05 var(--d);letter-spacing:-.015em;margin:0 0 18px}#instala ol{list-style:decimal;padding-left:24px;margin-top:16px}#instala li{padding:6px 0}#leva{margin-bottom:22px;width:100%}
+@media(max-width:350px){.marca h1{font-size:21px}.filtros select{padding:0 22px 0 11px;font-size:15px;background-position:right 8px center}.capa svg{top:-8%}.capa h1{font-size:34px}.barra .bt{font-size:16px;padding:0 12px}.barra>div{gap:6px}}
+#falha{background:var(--ink);color:var(--bg);padding:12px 20px;position:sticky;top:0;z-index:4}
 </style></head><body>
 <p id="falha" role="alert" hidden>Este navegador não está guardando as marcas. Se for uma aba privada, abra numa aba comum.</p>
 <main id="instala" class="tela" hidden>
+  <svg viewBox="-180 -180 360 360" aria-hidden="true"><rect x="-180" y="-180" width="360" height="360" fill="#f3c318"/><g transform="translate(-31,-8) scale(1.17)" fill="#1b1720"><path d="M-62 -34C-62 -78 -30 -104 10 -104C58 -104 84 -70 84 -22C84 48 28 92 -66 118L-70 109C0 78 38 38 38 -20C38 -62 26 -90 0 -90C-18 -90 -32 -80 -36 -64Z"/><circle cx="-34" cy="-34" r="28"/></g><g transform="translate(-31,-8) scale(1.17)" fill="#c9252b"><circle cx="112" cy="-52" r="15"/><circle cx="112" cy="4" r="15"/></g></svg>
   <h1>Escutas Carpeaux</h1>
   <p id="achou" class="aviso" hidden></p><button id="leva" class="bt" type="button" hidden>Copiar essas marcas</button>
   <p>Use o app pelo ícone na Tela de Início. O iPhone guarda as marcas do Safari e as do ícone em lugares separados, então aqui a lista fica desligada.</p>
   <ol><li>Toque em Compartilhar, no Safari.</li><li>Escolha “Adicionar à Tela de Início”.</li><li>Abra sempre pelo ícone Escutas.</li></ol>
 </main>
 <main id="obra" class="tela" hidden>
-  <div class="topo linha"><button id="volta" class="link" type="button">‹ Lista</button><span id="conta" class="leve"></span></div>
-  <h1 id="titulo" tabindex="-1"></h1><p id="autor" class="quem"></p><p id="aviso" class="aviso"></p>
+  <header class="capa"><svg viewBox="-80 -114 220 242" aria-hidden="true"><path d="M-62 -34C-62 -78 -30 -104 10 -104C58 -104 84 -70 84 -22C84 48 28 92 -66 118L-70 109C0 78 38 38 38 -20C38 -62 26 -90 0 -90C-18 -90 -32 -80 -36 -64Z"/><circle cx="-34" cy="-34" r="28"/><g><circle cx="112" cy="-52" r="15"/><circle cx="112" cy="4" r="15"/></g></svg>
+    <div class="linha"><button id="volta" type="button">‹ Lista</button><span id="conta"></span></div>
+    <h1 id="titulo" tabindex="-1"></h1><p id="autor" class="quem"></p></header>
+  <p id="aviso" class="aviso"></p>
   <div id="cartoes"></div>
   <label class="nota">Suas anotações<textarea id="nota" maxlength="2000"></textarea></label>
   <div class="barra"><div><button id="ant" class="bt" type="button" aria-label="Obra anterior">‹</button><button id="marca" class="bt largo" type="button"></button><button id="prox" class="bt" type="button"></button></div></div>
 </main>
 <main id="lista" class="tela" hidden>
-  <div class="topo"><div class="linha"><h1>Escutas Carpeaux</h1><button id="abre" class="link" type="button">Backup</button></div>
+  <div class="topo"><div class="marca"><svg viewBox="-180 -180 360 360" aria-hidden="true"><rect x="-180" y="-180" width="360" height="360" fill="#f3c318"/><g transform="translate(-31,-8) scale(1.17)" fill="#1b1720"><path d="M-62 -34C-62 -78 -30 -104 10 -104C58 -104 84 -70 84 -22C84 48 28 92 -66 118L-70 109C0 78 38 38 38 -20C38 -62 26 -90 0 -90C-18 -90 -32 -80 -36 -64Z"/><circle cx="-34" cy="-34" r="28"/></g><g transform="translate(-31,-8) scale(1.17)" fill="#c9252b"><circle cx="112" cy="-52" r="15"/><circle cx="112" cy="4" r="15"/></g></svg><h1>Escutas Carpeaux</h1><button id="abre" type="button">Backup</button></div>
     <input id="q" class="busca" type="search" placeholder="Obra ou compositor" aria-label="Buscar obra ou compositor">
     <div class="filtros"><select id="fe" aria-label="Época"></select><select id="fs" aria-label="Situação"><option value="">Todas as obras</option><option value="n">Não ouvidas</option><option value="s">Ouvidas</option></select></div></div>
-  <p id="resumo" class="leve" style="padding:6px 0"></p>
+  <div id="trilho" class="trilho" aria-hidden="true"></div><p id="resumo" class="leve"></p>
   <ol id="itens"></ol><p id="vazio" class="vazio" hidden>Nenhuma obra com esses filtros.</p>
   <div class="barra"><div><button id="segue" class="bt cheio largo" type="button"></button></div></div>
 </main>
@@ -119,6 +147,7 @@ function anota(w,m){const n={s:0,g:'',f:'',...notas[w.k],...m};if(n.s||n.g||n.f)
 
 /* Filtros valem para a lista e para "Próxima". */
 let atual=null;
+const cor=w=>w.e.includes($('fe').value)?$('fe').value:w.e[0];
 const passa=w=>{const e=$('fe').value;return !e||w.e.includes(e)};
 const base=()=>{const l=OBRAS.filter(passa);return l.length?l:OBRAS};
 function seguinte(w){const l=base(),i=w?OBRAS.indexOf(w):-1,ok=x=>x!==w&&!ouvida(x)&&!x.none;
@@ -127,34 +156,35 @@ const total=()=>OBRAS.filter(ouvida).length;
 
 /* Tela da obra */
 const ROT={primeira:'Primeira escolha',concorrente:'',emblematica:'Emblemática',provisoria:'Indicação provisória'};
+function acao(href,texto,toca){const a=el('a',toca?'ouvir':'');a.href=href;
+  a.innerHTML=toca?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.2v13.6L14.5 8z"/></svg>':'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.8"/><path d="M10.2 10.2L14.5 14.5"/></svg>';a.append(texto);return a}
 function cartao(w,g){
-  const c=el('article','g'),cab=el('div','cab'),d=el('div'),r=[g.tipo==='primeira'&&w.estado!=='conferida'?'':ROT[g.tipo],g.hip===false?'não historicamente informada':''].filter(Boolean).join(', ');
+  const c=el('article','g'+(g.tipo==='primeira'&&w.estado==='conferida'?' um':'')),d=c,r=[g.tipo==='primeira'&&w.estado!=='conferida'?'':ROT[g.tipo],g.hip===false?'não historicamente informada':''].filter(Boolean).join(', ');
   if(r)d.append(el('span','selo'+(g.tipo==='primeira'?'':' nao'),r[0].toUpperCase()+r.slice(1)));
   d.append(el('h2',null,g.titulo));const s=[g.selo,g.ano].filter(Boolean).join(', ');if(s)d.append(el('p','leve',s));
   const f=el('button','fav');f.type='button';f.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1z"/></svg>';
   f.setAttribute('aria-label','Minha preferida: '+g.titulo);f.dataset.id=g.id;f.setAttribute('aria-pressed',notas[w.k]?.g===g.id);
   f.onclick=()=>{anota(w,{g:notas[w.k]?.g===g.id?'':g.id});document.querySelectorAll('.fav').forEach(b=>b.setAttribute('aria-pressed',notas[w.k]?.g===b.dataset.id))};
-  cab.append(d,f);c.append(cab);
   if(g.texto)c.append(el('p','com',g.texto));
   const p=el('ol','fontes');p.setAttribute('aria-label','Fontes');
   g.fontes.forEach(x=>{const li=el('li');
     if(/^https:\/\//.test(x.url)){const a=el('a',null,x.nome);a.href=x.url;a.target='_blank';a.rel='noopener';li.append(a)}else li.append(el('b',null,x.nome));
-    const v=[x.veredito,x.lido==='trecho'?'(só trecho lido)':''].filter(Boolean).join(' ');if(v)li.append(x.veredito?': ':' ',v[0].toLowerCase()+v.slice(1));p.append(li)});
+    const v=[x.veredito,x.lido==='trecho'?'(só trecho lido)':''].filter(Boolean).join(' ');if(v)li.append(x.veredito?': ':' ',v);p.append(li)});
   if(!g.fontes.length)p.append(el('li',null,'Sem fonte conferida'));
   c.append(p);
   const a=el('div','acoes');
-  if(g.spotify.length)g.spotify.forEach(l=>{const b=el('a','ouvir',l.rotulo?'Ouvir '+l.rotulo.toLowerCase():'Ouvir no Spotify');b.href=app(l.u);a.append(b)});
-  else{const b=el('a',null,'Procurar no Spotify');b.href=procura(w,g);a.append(b)}
-  c.append(a);return c}
+  if(g.spotify.length)g.spotify.forEach(l=>{a.append(acao(app(l.u),l.rotulo?'Ouvir '+l.rotulo.toLowerCase():'Ouvir no Spotify',true))});
+  else a.append(acao(procura(w,g),'Procurar no Spotify'));
+  a.append(f);c.append(a);return c}
 function botoes(){const w=atual,v=ouvida(w),s=seguinte(w);
   $('marca').textContent=v?'✓ Ouvida':'Marcar como ouvida';$('marca').className='bt largo'+(v?'':' cheio');$('marca').setAttribute('aria-pressed',v);
   $('prox').textContent=v?'Próxima ›':'›';$('prox').className='bt'+(v?' cheio':'');$('prox').setAttribute('aria-label','Próxima obra não ouvida');$('prox').disabled=!s;
   $('ant').disabled=!antes(w);$('conta').textContent=total()+' de '+OBRAS.length+' ouvidas'}
 const antes=w=>base().filter(x=>OBRAS.indexOf(x)<OBRAS.indexOf(w)).pop();
 function mostraObra(w){atual=w;$('lista').hidden=true;$('obra').hidden=false;
-  $('titulo').textContent=w.t;$('autor').textContent=autor(w)+', '+w.y;const av=[w.aviso,w.estado==='triagem'?'Indicações iniciais, ainda por conferir.':''].filter(Boolean).join(' ');$('aviso').textContent=av;$('aviso').hidden=!av;
+  $('obra').className='tela '+cor(w);$('titulo').textContent=w.t;$('titulo').className=w.t.length>34?'longo':'';$('autor').textContent=autor(w)+', '+w.y;const av=[w.aviso,w.estado==='triagem'?'Indicações iniciais, ainda por conferir.':''].filter(Boolean).join(' ');$('aviso').textContent=av;$('aviso').hidden=!av;
   $('cartoes').replaceChildren(...(w.g||[]).map(g=>cartao(w,g)));
-  if(!w.g&&!w.none){const c=el('article','g');c.append(el('p',null,'Ainda sem gravação indicada.'));const a=el('div','acoes'),b=el('a',null,'Procurar no Spotify');b.href=procura(w);a.append(b);c.append(a);$('cartoes').append(c)}
+  if(!w.g&&!w.none){const c=el('article','g');c.append(el('p',null,'Ainda sem gravação indicada.'));const a=el('div','acoes');a.append(acao(procura(w),'Procurar no Spotify'));c.append(a);$('cartoes').append(c)}
   $('nota').value=notas[w.k]?.f||'';botoes();scrollTo(0,0)}
 $('marca').onclick=()=>{marcar(atual,!ouvida(atual));botoes()};
 $('prox').onclick=()=>{const s=seguinte(atual);if(s)vai(s.k,true)};
@@ -164,16 +194,17 @@ $('volta').onclick=()=>vai('');
 
 /* Lista */
 const linhas=new Map();
-OBRAS.forEach(w=>{const li=el('li'),ck=el('button','ck'),ir=el('button','ir');ck.type=ir.type='button';ck.append(el('span',null,'✓'));ck.setAttribute('aria-label','Ouvida: '+w.t);
+OBRAS.forEach(w=>{const li=el('li'),ck=el('button','ck'),ir=el('button','ir');ck.type=ir.type='button';li.className=w.e[0];ck.innerHTML='<span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.7 3.7L13.5 4.5"/></svg></span>';ck.setAttribute('aria-label','Ouvida: '+w.t);
   ir.append(el('b',null,w.t),el('span','leve',autor(w)+', '+w.y));ir.onclick=()=>vai(w.k);
   ck.onclick=()=>{marcar(w,!ouvida(w));pinta(w);rodape()};li.append(ck,ir);linhas.set(w.k,{li,ck,ir,txt:norm(w.t+' '+w.c+' '+autor(w)+' '+w.y)})});
 $('itens').append(...[...linhas.values()].map(x=>x.li));
 function pinta(w){const x=linhas.get(w.k),v=ouvida(w);x.ck.setAttribute('aria-pressed',v);x.ir.toggleAttribute('data-v',v)}
-function rodape(){const s=seguinte(null);$('segue').hidden=!s;if(s)$('segue').textContent='Continuar: '+s.t;
+function rodape(){const s=seguinte(null);$('segue').hidden=!s;if(s){$('segue').textContent='Continuar: '+s.t;$('segue').className='bt cheio largo '+cor(s)}
+  $('trilho').replaceChildren(...Object.keys(EPOCAS).map(e=>{const l=OBRAS.filter(w=>w.e[0]===e),i=el('i',e),b=el('b');i.style.flex=l.length;b.style.width=100*l.filter(ouvida).length/l.length+'%';i.append(b);return i}));
   const l=base();$('resumo').textContent=l.filter(ouvida).length+' de '+l.length+' ouvidas'}
 function filtra(){const q=norm($('q').value.trim()),s=$('fs').value;let n=0;
-  OBRAS.forEach(w=>{const x=linhas.get(w.k),ok=passa(w)&&(!s||ouvida(w)===(s==='s'))&&(!q||x.txt.includes(q));x.li.hidden=!ok;n+=ok;pinta(w)});
-  $('vazio').hidden=!!n;['fe','fs'].forEach(i=>$(i).classList.toggle('ativo',!!$(i).value));rodape()}
+  OBRAS.forEach(w=>{const x=linhas.get(w.k),ok=passa(w)&&(!s||ouvida(w)===(s==='s'))&&(!q||x.txt.includes(q));x.li.hidden=!ok;x.li.className=cor(w);n+=ok;pinta(w)});
+  $('vazio').hidden=!!n;$('fe').className=$('fe').value&&'ativo '+$('fe').value;$('fs').className=$('fs').value&&'ativo';rodape()}
 $('fe').append(new Option('Todas as épocas',''),...Object.entries(EPOCAS).map(([v,t])=>new Option(t,v)));
 $('fe').onchange=$('fs').onchange=()=>{filtra();scrollTo(0,0)};$('q').oninput=filtra;
 $('segue').onclick=()=>{const s=seguinte(null);if(s)vai(s.k)};
