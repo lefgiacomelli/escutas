@@ -95,7 +95,7 @@ dialog h2{font:400 22px/1.3 var(--d)}dialog p{margin:8px 0 14px}dialog .bt{width
 <main id="lista" class="tela" hidden>
   <div class="topo"><div class="marca"><h1>Escutas Carpeaux</h1><button id="abre" type="button">Backup</button></div>
     <input id="q" class="busca" type="search" placeholder="Obra ou compositor" aria-label="Buscar obra ou compositor">
-    <div class="filtros"><select id="fe" aria-label="Época"></select><select id="fs" aria-label="Situação"><option value="">Todas as obras</option><option value="n">Não ouvidas</option><option value="s">Ouvidas</option></select></div></div>
+    <div class="filtros"><select id="fe" aria-label="Período"></select><select id="fs" aria-label="Situação"><option value="">Todas as obras</option><option value="n">Não ouvidas</option><option value="s">Ouvidas</option></select></div></div>
   <p id="resumo" class="leve"></p>
   <div id="itens"></div><p id="vazio" class="vazio" hidden>Nenhuma obra com esses filtros.</p>
   <div class="barra"><div><button id="segue" class="bt cheio largo" type="button"></button></div></div>
@@ -111,8 +111,8 @@ dialog h2{font:400 22px/1.3 var(--d)}dialog p{margin:8px 0 14px}dialog .bt{width
 <script>
 const OBRAS=/*DADOS*/[];
 const PREVIA=false;
-const EPOCAS={renascenca:'Idade Média e Renascença',barroco:'Barroco',classicismo:'Classicismo',romantismo:'Romantismo',modernismo:'Modernismo'};
-/* A lista segue por época e, dentro dela, pela data. */
+const EPOCAS={origens:'As Origens (Idade Média)',polifonia:'A Polifonia Vocal',barroco:'O Barroco',classica:'A Música Clássica',romantismos:'Os Romantismos',crise:'A Crise da Música Europeia',nova:'A Música Nova'};
+/* Os períodos são os do livro de Carpeaux. A lista segue por período e, dentro dele, pela data. */
 const ORDEM=Object.keys(EPOCAS);OBRAS.sort((a,b)=>ORDEM.indexOf(a.e[0])-ORDEM.indexOf(b.e[0]));
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -202,7 +202,7 @@ function rodape(){const s=seguinte(null);$('segue').hidden=!s;if(s){$('segue').t
 function filtra(){const q=norm($('q').value.trim()),s=$('fs').value;let n=0;
   OBRAS.forEach(w=>{const x=linhas.get(w.k),ok=passa(w)&&(!s||ouvida(w)===(s==='s'))&&(!q||x.txt.includes(q));x.li.hidden=!ok;n+=ok;pinta(w)});
   secoes.forEach(x=>x.s.hidden=x.obras.every(w=>linhas.get(w.k).li.hidden));$('vazio').hidden=!!n;rodape()}
-$('fe').append(new Option('Todas as épocas',''),...Object.entries(EPOCAS).map(([v,t])=>new Option(t,v)));
+$('fe').append(new Option('Todos os períodos',''),...Object.entries(EPOCAS).map(([v,t])=>new Option(t,v)));
 $('fe').onchange=$('fs').onchange=()=>{filtra();scrollTo(0,0)};$('q').oninput=filtra;
 $('segue').onclick=()=>{const s=seguinte(null);if(s)vai(s.k)};
 let rolagem=0;
