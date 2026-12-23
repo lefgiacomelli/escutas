@@ -122,7 +122,7 @@ PESSOAS.forEach((p,i)=>{const b=el('button');b.type='button';b.style.setProperty
   b.onclick=()=>{me=p.id;try{localStorage.setItem(UK,me)}catch(e){}DATA.forEach(paint);summary();go()};$('quem').append(b)});
 DATA.forEach(w=>{const li=el('li'),box=el('div','cks'),hd=el('button','hd'),cks={};hd.type='button';hd.id='hd-'+w.k;
   PESSOAS.forEach((p,i)=>{const ck=el('button','ck');ck.type='button';ck.id='ck-'+p.id+'-'+w.k;ck.style.setProperty('--p','var(--p'+i%4+')');
-    ck.append(el('span',null,PESSOAS.length>1?sigla(p):'✓'));ck.setAttribute('aria-label',p.nome+' ouviu: '+w.t);ck.onclick=()=>toggle(w,p.id);cks[p.id]=ck;box.append(ck)});
+    ck.append(el('span',null,sigla(p)));ck.setAttribute('aria-label',p.nome+' ouviu: '+w.t);ck.onclick=()=>toggle(w,p.id);cks[p.id]=ck;box.append(ck)});
   hd.append(el('span','t',w.t),el('span','s',w.y+' · '+w.c));hd.setAttribute('aria-expanded','false');
   hd.onclick=()=>{touched=true;open(openKey===w.k?null:w.k)};
   li.append(box,hd);$('list').append(li);els[w.k]={li,cks,hd,w};paint(w)});
