@@ -57,7 +57,7 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;font-weight:400}ol,ul{list-style:none}
 .fav{color:var(--mute)}.fav[aria-pressed="true"]{color:var(--cor)}.fav[aria-pressed="true"] svg{fill:currentColor}
 .fontes{margin-top:10px;font-size:16px;line-height:1.35}
 .fontes a,.fontes b{font-weight:var(--forte);color:var(--cor);text-decoration:none}.fontes b{color:var(--ink)}
-.sem{margin-top:6px}
+.sem,.nome+.leve{margin-top:6px}
 .fontes li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}.fontes li>*{padding:4px 0}
 /* citação: fonte e texto correm juntos; as longas mostram duas linhas, a segunda em degradê, e abrem ao toque */
 .fontes li.cita{display:block;margin-bottom:12px;font-size:17px;line-height:25px}.fontes li.cita>*{display:inline;margin:0;padding:0}.fontes li.cita>:first-child{margin-right:7px}.fontes li:last-child{margin-bottom:0}
@@ -197,7 +197,9 @@ function fontes(c,g){
     const c=x.traducao||x.citacao;if(c){li.className='cita';const q=el('blockquote',null,'“'+c+'”');if(!x.traducao)q.lang='en';li.append(n,q);ligaCita(li,q)}
     else{if(corrida)li.className='cita';li.append(n,el('span',null,[x.veredito||(x.lido==='trecho'?'':'Sem frase anotada'),x.lido==='trecho'?'(só trecho lido)':''].filter(Boolean).join(' ')))}l.append(li)});
   c.append(l)}
-function toca(a,w,g){if(g.spotify.length)g.spotify.forEach(l=>a.append(ouvir(app(l.u),'Ouvir no Spotify'+(l.rotulo?', '+l.rotulo:''),l.rotulo)));else a.append(procurar(w,g))}
+/* Rótulo curto é volume; comprido é ressalva sobre o link, que vai por extenso no cartão. */
+const ressalva=l=>(l.rotulo||'').length>16;
+function toca(a,w,g){if(g.spotify.length)g.spotify.forEach(l=>a.append(ouvir(app(l.u),'Ouvir no Spotify'+(l.rotulo?', '+l.rotulo:''),ressalva(l)?'A confirmar':l.rotulo)));else a.append(procurar(w,g))}
 function cartao(w,g){
   const c=el('article','g'+(g.tipo==='primeira'&&w.estado==='conferida'?' um':'')),d=el('div'),r=[g.tipo==='primeira'&&w.estado!=='conferida'?'':ROT[g.tipo],g.hip===false?'não historicamente informada':''].filter(Boolean).join(', ');
   if(r)d.append(el('span','selo',r[0].toUpperCase()+r.slice(1)));
@@ -207,7 +209,7 @@ function cartao(w,g){
   f.onclick=()=>{favoritar(w,g);f.setAttribute('aria-pressed',favorita(w,g))};
   const a=el('div','acoes');
   toca(a,w,g);
-  const topo=el('div','nome');a.append(f);topo.append(d,a);c.append(topo);if(g.texto&&!g.fontes.some(x=>x.citacao))c.append(el('p','com',g.texto));fontes(c,g);return c}
+  const topo=el('div','nome');a.append(f);topo.append(d,a);c.append(topo);const n=g.spotify.filter(ressalva).map(l=>l.rotulo).join('; ');if(n)c.append(el('p','leve','Link do Spotify: '+n));if(g.texto&&!g.fontes.some(x=>x.citacao))c.append(el('p','com',g.texto));fontes(c,g);return c}
 function botoes(){const w=atual,v=ouvida(w),s=seguinte(w);
   $('marca').textContent=v?'✓ Ouvida':'Marcar como ouvida';$('marca').className='bt largo'+(v?'':' cheio');$('marca').setAttribute('aria-pressed',v);
   $('prox').textContent=v?'Próxima ›':'›';$('prox').className='bt'+(v?' cheio':'');$('prox').setAttribute('aria-label','Próxima obra não ouvida');$('prox').disabled=!s;
@@ -217,7 +219,7 @@ const antes=w=>base().filter(x=>OBRAS.indexOf(x)<OBRAS.indexOf(w)).pop();
 function mostraLivro(w){const d=$('livro');d.className='';d.hidden=!w.l;d.replaceChildren();if(!w.l)return;
   const q=el('blockquote',null,'“'+w.l[0].replace(/“/g,'‘').replace(/”/g,'’')+'” ');q.append(el('span',null,'Carpeaux, p. '+w.l[1]));d.append(q);ligaCita(d,q)}
 function mostraObra(w){atual=w;$('lista').hidden=true;$('obra').hidden=false;
-  $('epoca').textContent=EPOCAS[w.e[0]];$('titulo').textContent=titulo(w);$('titulo').className=titulo(w).length>34?'longo':'';$('autor').textContent=autor(w)+', '+w.y;const av=[w.aviso,w.estado==='triagem'?'Indicações iniciais, ainda por conferir.':''].filter(Boolean).join(' ');$('aviso').textContent=av;$('aviso').hidden=!av;mostraLivro(w);
+  $('epoca').textContent=EPOCAS[w.e[0]];$('titulo').textContent=titulo(w).replace(/(n\.º|op\.) /g,'$1\u00a0');$('titulo').className=titulo(w).length>34?'longo':'';$('autor').textContent=autor(w)+', '+w.y;const av=[w.aviso,w.estado==='triagem'?'Indicações iniciais, ainda por conferir.':''].filter(Boolean).join(' ');$('aviso').textContent=av;$('aviso').hidden=!av;mostraLivro(w);
   $('cartoes').replaceChildren(...(w.g||[]).map(g=>cartao(w,g)));
   if(!w.g&&!w.none){const c=el('article','g');const a=el('div','acoes');a.append(procurar(w));const t=el('div','nome');t.append(el('div',null,'Ainda sem gravação indicada.'),a);c.append(t);$('cartoes').append(c)}
   medeCitas();botoes();scrollTo(0,0)}
