@@ -39,6 +39,8 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;font-weight:400}ol,ul{list-style:none}
 #obra h1{margin-top:20px;font:400 30px/1.26 var(--d);letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
 #obra h1.longo{font-size:24px;line-height:1.34}
 #autor{margin-top:8px;font-size:19px}
+/* o que o livro diz da obra: até três linhas à vista */
+#livro{margin-top:14px;font-size:17px;line-height:25px}#livro blockquote{margin:0}#livro span{color:var(--mute);white-space:nowrap}
 #aviso{margin-top:12px;color:inherit}
 /* gravações: nome e ações na mesma linha; as críticas usam a largura toda */
 .g{padding:16px 0 18px;border-bottom:1px solid var(--line)}
@@ -58,6 +60,7 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;font-weight:400}ol,ul{list-style:none}
 /* citação: fonte e texto correm juntos; as longas mostram duas linhas, a segunda em degradê, e abrem ao toque */
 .fontes li.cita{display:block;margin-bottom:12px;font-size:17px;line-height:25px}.fontes li.cita>*{display:inline;margin:0;padding:0}.fontes li.cita>:first-child{margin-right:7px}.fontes li:last-child{margin-bottom:0}
 .longa{cursor:pointer}.longa:not(.aberta){max-height:50px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 25px,rgb(0 0 0/.12) 50px);mask-image:linear-gradient(#000 25px,rgb(0 0 0/.12) 50px)}
+#livro.longa:not(.aberta){max-height:75px;-webkit-mask-image:linear-gradient(#000 50px,rgb(0 0 0/.12) 75px);mask-image:linear-gradient(#000 50px,rgb(0 0 0/.12) 75px)}
 textarea{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;background:var(--campo);padding:12px 14px;font:18px/1.45 var(--f);color:var(--ink);resize:none;field-sizing:content;min-height:80px}
 /* lista: a mesma faixa da obra no alto e em cada período */
 .topo{margin:0 -20px;padding:calc(env(safe-area-inset-top) + 26px) 20px 20px;background:var(--faixa);min-height:var(--alto,0)}
@@ -105,7 +108,7 @@ dialog h2{font:400 22px/1.3 var(--d)}dialog p{margin:8px 0 14px}dialog .bt{width
 </main>
 <main id="obra" class="tela" hidden>
   <header><div class="linha"><button id="volta" type="button">‹ Lista</button><span id="epoca"></span></div>
-    <h1 id="titulo" tabindex="-1"></h1><p id="autor"></p><p id="aviso" class="aviso"></p></header>
+    <h1 id="titulo" tabindex="-1"></h1><p id="autor"></p><div id="livro" hidden></div><p id="aviso" class="aviso"></p></header>
   <div id="cartoes"></div>
   <div class="barra"><div><button id="ant" class="bt" type="button" aria-label="Obra anterior">‹</button><button id="marca" class="bt largo" type="button"></button><button id="prox" class="bt" type="button"></button></div></div>
 </main>
@@ -179,16 +182,17 @@ function procurar(w,g){const a=el('a','busca-sp');a.href=procura(w,g);a.innerHTM
 /* Cada crítica tem a sua linha: a fonte, que leva à resenha, e a citação literal. Sem citação, fica o veredito resumido. */
 const CURTO={'BBC Music Magazine':'BBC Music','BBC Building a Library':'BBC Library','MusicWeb International':'MusicWeb','Lista de prêmios da Presto':'Prêmios Presto'};
 function abreCita(li,v){li.classList.toggle('aberta',v);li.lastChild.setAttribute('aria-expanded',v)}
-function medeCitas(){document.querySelectorAll('.cita').forEach(li=>{const q=li.lastChild,aberta=li.classList.contains('aberta');li.classList.remove('longa','aberta');
-  if(li.offsetHeight>52&&q.tagName==='BLOCKQUOTE'){li.classList.add('longa');q.tabIndex=0;q.setAttribute('role','button');abreCita(li,aberta)}else['tabindex','role','aria-expanded'].forEach(a=>q.removeAttribute(a))})}
+function ligaCita(li,q){li.onclick=e=>{if(li.classList.contains('longa')&&!e.target.closest('a')&&!String(getSelection()))abreCita(li,!li.classList.contains('aberta'))};
+  q.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click()}}}
+function medeCitas(){document.querySelectorAll('.cita,#livro:not([hidden])').forEach(li=>{const q=li.lastChild,aberta=li.classList.contains('aberta');li.classList.remove('longa','aberta');
+  if(li.offsetHeight>(li.id?77:52)&&q.tagName==='BLOCKQUOTE'){li.classList.add('longa');q.tabIndex=0;q.setAttribute('role','button');abreCita(li,aberta)}else['tabindex','role','aria-expanded'].forEach(a=>q.removeAttribute(a))})}
 addEventListener('resize',medeCitas);document.fonts?.ready.then(medeCitas);
 function fontes(c,g){
   if(!g.fontes.length){c.append(el('p','leve sem','Sem fonte conferida'));return}
   const l=el('ul','fontes'),corrida=g.fontes.some(x=>x.citacao);
   g.fontes.forEach(x=>{const li=el('li'),link=/^https:\/\//.test(x.url),n=el(link?'a':'b',null,(CURTO[x.nome]||x.nome).replace(/^The | \(blog\)$/g,''));
     if(link){n.href=x.url;n.target='_blank';n.rel='noopener';n.setAttribute('aria-label',x.nome+', abrir a resenha')}
-    const c=x.traducao||x.citacao;if(c){li.className='cita';const q=el('blockquote',null,'“'+c+'”');if(!x.traducao)q.lang='en';li.append(n,q);li.onclick=e=>{if(li.classList.contains('longa')&&!e.target.closest('a')&&!String(getSelection()))abreCita(li,!li.classList.contains('aberta'))};
-      q.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click()}}}
+    const c=x.traducao||x.citacao;if(c){li.className='cita';const q=el('blockquote',null,'“'+c+'”');if(!x.traducao)q.lang='en';li.append(n,q);ligaCita(li,q)}
     else{if(corrida)li.className='cita';li.append(n,el('span',null,[x.veredito||(x.lido==='trecho'?'':'Sem frase anotada'),x.lido==='trecho'?'(só trecho lido)':''].filter(Boolean).join(' ')))}l.append(li)});
   c.append(l)}
 function toca(a,w,g){if(g.spotify.length)g.spotify.forEach(l=>a.append(ouvir(app(l.u),'Ouvir no Spotify'+(l.rotulo?', '+l.rotulo:''),l.rotulo)));else a.append(procurar(w,g))}
@@ -207,8 +211,11 @@ function botoes(){const w=atual,v=ouvida(w),s=seguinte(w);
   $('prox').textContent=v?'Próxima ›':'›';$('prox').className='bt'+(v?' cheio':'');$('prox').setAttribute('aria-label','Próxima obra não ouvida');$('prox').disabled=!s;
   $('ant').disabled=!antes(w)}
 const antes=w=>base().filter(x=>OBRAS.indexOf(x)<OBRAS.indexOf(w)).pop();
+/* Frase literal do livro, com a página impressa; aspas internas viram simples. */
+function mostraLivro(w){const d=$('livro');d.className='';d.hidden=!w.l;d.replaceChildren();if(!w.l)return;
+  const q=el('blockquote',null,'“'+w.l[0].replace(/“/g,'‘').replace(/”/g,'’')+'” ');q.append(el('span',null,'Carpeaux, p. '+w.l[1]));d.append(q);ligaCita(d,q)}
 function mostraObra(w){atual=w;$('lista').hidden=true;$('obra').hidden=false;
-  $('epoca').textContent=EPOCAS[w.e[0]];$('titulo').textContent=titulo(w);$('titulo').className=titulo(w).length>34?'longo':'';$('autor').textContent=autor(w)+', '+w.y;const av=[w.aviso,w.estado==='triagem'?'Indicações iniciais, ainda por conferir.':''].filter(Boolean).join(' ');$('aviso').textContent=av;$('aviso').hidden=!av;
+  $('epoca').textContent=EPOCAS[w.e[0]];$('titulo').textContent=titulo(w);$('titulo').className=titulo(w).length>34?'longo':'';$('autor').textContent=autor(w)+', '+w.y;const av=[w.aviso,w.estado==='triagem'?'Indicações iniciais, ainda por conferir.':''].filter(Boolean).join(' ');$('aviso').textContent=av;$('aviso').hidden=!av;mostraLivro(w);
   $('cartoes').replaceChildren(...(w.g||[]).map(g=>cartao(w,g)));
   if(!w.g&&!w.none){const c=el('article','g');const a=el('div','acoes');a.append(procurar(w));const t=el('div','nome');t.append(el('div',null,'Ainda sem gravação indicada.'),a);c.append(t);$('cartoes').append(c)}
   medeCitas();botoes();scrollTo(0,0)}

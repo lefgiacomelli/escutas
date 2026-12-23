@@ -7,6 +7,12 @@ assert len({o['k'] for o in obras}) == len(obras), 'obra repetida'
 for o in obras:
     ids = [g['id'] for g in o.get('g', [])]
     assert len(set(ids)) == len(ids), ('gravação repetida', o['k'])
+livro = json.loads((pathlib.Path(__file__).parent / 'citacoes-carpeaux.json').read_text(encoding='utf-8'))
+livro = {c['k']: [c['citacao'], c['pagina']] for c in livro if c['citacao']}
+assert livro.keys() <= {o['k'] for o in obras}, 'citação do livro sem obra'
+for o in obras:
+    if o['k'] in livro:
+        o['l'] = livro[o['k']]
 blob = json.dumps(obras, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 html = (pathlib.Path(__file__).parent / 'modelo.html').read_text(encoding='utf-8')
 assert html.count('/*DADOS*/[]') == 1
