@@ -65,9 +65,12 @@ textarea{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;bac
 .filtros select{flex:1;min-width:0;min-height:44px;border:0;border-radius:12px;padding:0 28px 0 14px;font-size:17px;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23808086' stroke-width='1.8'/%3E%3C/svg%3E") right 12px center/11px no-repeat}
 #chama svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#chama{padding:0 13px;color:var(--cor)}
 #itens section{padding-top:20px}
-#itens h2{position:sticky;top:var(--alto,0px);z-index:2;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 -20px;padding:calc(env(safe-area-inset-top) + 12px) 20px 11px;background:var(--faixa);font:400 19px/1.3 var(--d)}
+#itens h2,#favoritas h2{position:sticky;top:var(--alto,0px);z-index:2;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 -20px;padding:calc(env(safe-area-inset-top) + 12px) 20px 11px;background:var(--faixa);font:400 19px/1.3 var(--d)}
 .aberto #itens h2{padding-top:12px}
-#itens h2 span{flex:none;font:16px var(--f)}
+#itens h2 span,#favoritas h2 span{flex:none;font:16px var(--f)}
+#favoritas section{padding-top:20px}.topo{padding-bottom:0}.abas{display:flex;gap:26px;margin-top:8px}
+.abas button{min-height:46px;border-bottom:3px solid transparent;font-size:18px}.abas button[aria-selected="true"]{border-color:var(--cor);color:var(--cor);font-weight:var(--forte)}
+#favoritas li{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--line)}#favoritas .acoes{margin:3px 0 0}#favoritas .acoes a{justify-items:end}
 #itens li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .ir{flex:1;min-width:0;text-align:left;padding:11px 0 12px}
 .ir b{display:block;font-weight:var(--forte);line-height:1.28;overflow-wrap:break-word}.ir span{display:block;margin-top:1px}.ir[data-v] b{font-weight:400;color:var(--mute)}
@@ -97,17 +100,21 @@ dialog h2{font:400 22px/1.3 var(--d)}dialog p{margin:8px 0 14px}dialog .bt{width
   <div class="barra"><div><button id="ant" class="bt" type="button" aria-label="Obra anterior">‹</button><button id="marca" class="bt largo" type="button"></button><button id="prox" class="bt" type="button"></button></div></div>
 </main>
 <main id="lista" class="tela" hidden>
-  <header class="topo"><h1>Escutas Carpeaux</h1><div id="resumo"><span id="quantas"></span><button id="limpa" type="button" hidden>Limpar</button></div></header>
+  <header class="topo"><h1>Escutas Carpeaux</h1><div id="resumo"><span id="quantas"></span><button id="limpa" type="button" hidden>Limpar</button></div>
+    <div class="abas" role="tablist"><button id="abaObras" role="tab" type="button" aria-controls="painelObras">Obras</button><button id="abaFav" role="tab" type="button" aria-controls="favoritas">Favoritas</button></div></header>
   <div id="painel" role="search" hidden><div><div class="linha-busca"><input id="q" class="busca" type="search" placeholder="Obra ou compositor" aria-label="Buscar obra ou compositor"><button id="fechaPainel" type="button">Fechar</button></div>
     <div class="filtros"><select id="fe" aria-label="Período"></select><select id="fs" aria-label="Situação"><option value="">Todas as obras</option><option value="n">Não ouvidas</option><option value="s">Ouvidas</option></select></div>
     <button id="abre" type="button">Backup das marcas</button></div></div>
+  <div id="painelObras" role="tabpanel" aria-labelledby="abaObras">
   <div id="itens"></div><p id="vazio" class="vazio" hidden>Nenhuma obra com esses filtros.</p>
-  <div class="barra"><div><button id="segue" class="bt cheio largo" type="button"></button><button id="chama" class="bt" type="button" aria-label="Buscar e filtrar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div></div>
+  </div>
+  <div id="favoritas" role="tabpanel" aria-labelledby="abaFav" hidden></div>
+  <div id="pe" class="barra"><div><button id="segue" class="bt cheio largo" type="button"></button><button id="chama" class="bt" type="button" aria-label="Buscar e filtrar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div></div>
 </main>
 <dialog id="bk" aria-labelledby="bkt"><h2 id="bkt">Backup</h2>
   <p id="bkm" role="status"></p>
   <textarea id="txt" rows="3" autocapitalize="off" spellcheck="false" aria-label="Texto do backup" placeholder="Para restaurar, cole aqui o texto copiado"></textarea>
-  <button id="copia" class="bt cheio" type="button">Copiar marcas</button>
+  <button id="copia" class="bt cheio" type="button">Copiar marcas e favoritas</button>
   <button id="restaura" class="bt" type="button">Restaurar do texto colado</button>
   <button id="fecha" class="bt" type="button">Fechar</button>
   <p id="off" class="leve" style="margin:14px 0 0"></p>
@@ -130,15 +137,17 @@ const grava=(k,v)=>{try{localStorage.setItem(k+SUF,JSON.stringify(v))}catch(e){$
 const marcas=le(MARCAS+SUF)||le(MARCAS)||{},notas=le(NOTAS+SUF)||le(NOTAS)||{};
 const ouvida=w=>!!marcas[w.k]?.v;
 /* Versões anteriores guardavam a gravação preferida por extenso. */
-function ajusta(w){const n=notas[w.k];if(!n?.g||(w.g||[]).some(g=>g.id===n.g))return;
-  const a=(w.g||[]).find(g=>norm(n.g).startsWith(norm(g.titulo)));if(a)n.g=a.id;else{n.f=[n.g,n.f].filter(Boolean).join('. ');n.g=''}}
+function ajusta(w){const n=notas[w.k];if(!n)return;if(!n.g||(w.g||[]).some(g=>g.id===n.g)){n.fs=n.fs||(n.g?[n.g]:[]);return}
+  const a=(w.g||[]).find(g=>norm(n.g).startsWith(norm(g.titulo)));if(a){n.g=a.id;n.fs=n.fs||[a.id]}else{n.f=[n.g,n.f].filter(Boolean).join('. ');n.g=''}}
 OBRAS.forEach(ajusta);grava(MARCAS,marcas);grava(NOTAS,notas);
 const autor=w=>({Monteverde:'Monteverdi',Schuetz:'Schütz',Pergolese:'Pergolesi','Orlandus Lassus':'Lassus'})[w.c]||w.c.replace(/\s*†/,'');
 const titulo=w=>w.t.replace(/\s*†/,'');
 const app=u=>{const m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(album|track|artist)\/([A-Za-z0-9]+)/);return m?'spotify:'+m[1]+':'+m[2]:u};
 const procura=(w,g)=>'spotify:search:'+encodeURIComponent([autor(w),w.t.replace(/\(.*?\)|†/g,'').trim(),g?g.titulo:''].join(' ').trim());
 function marcar(w,v){marcas[w.k]={v,at:Date.now()};grava(MARCAS,marcas)}
-function anota(w,m){const n={s:0,g:'',f:'',...notas[w.k],...m};if(n.s||n.g||n.f)notas[w.k]=n;else delete notas[w.k];grava(NOTAS,notas)}
+const favorita=(w,g)=>!!notas[w.k]?.fs?.includes(g.id);
+function favoritar(w,g){const n=notas[w.k]||={s:0,g:'',f:'',fs:[]};n.fs=favorita(w,g)?n.fs.filter(i=>i!==g.id):[...(n.fs||[]),g.id];n.g=n.fs[0]||'';
+  if(!n.s&&!n.g&&!n.f)delete notas[w.k];grava(NOTAS,notas)}
 
 /* Filtros valem para a lista e para "Próxima". */
 let atual=null;
@@ -163,16 +172,16 @@ function fontes(c,g){
     const c=x.traducao||x.citacao;if(c){li.className='cita';const q=el('blockquote',null,'“'+c+'”');if(!x.traducao)q.lang='en';li.append(n,q)}
     else li.append(n,el('span',null,[x.veredito||(x.lido==='trecho'?'':'Sem frase anotada'),x.lido==='trecho'?'(só trecho lido)':''].filter(Boolean).join(' ')));l.append(li)});
   c.append(l)}
+function toca(a,w,g){if(g.spotify.length)g.spotify.forEach(l=>a.append(ouvir(app(l.u),'Ouvir no Spotify'+(l.rotulo?', '+l.rotulo:''),l.rotulo)));else a.append(procurar(w,g))}
 function cartao(w,g){
   const c=el('article','g'+(g.tipo==='primeira'&&w.estado==='conferida'?' um':'')),d=el('div'),r=[g.tipo==='primeira'&&w.estado!=='conferida'?'':ROT[g.tipo],g.hip===false?'não historicamente informada':''].filter(Boolean).join(', ');
   if(r)d.append(el('span','selo',r[0].toUpperCase()+r.slice(1)));
   d.append(el('h2',null,g.titulo));const s=[g.selo,g.ano].filter(Boolean).join(', ');if(s)d.append(el('p','leve',s));
   const f=el('button','fav');f.type='button';f.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1z"/></svg>';
-  f.setAttribute('aria-label','Minha preferida: '+g.titulo);f.dataset.id=g.id;f.setAttribute('aria-pressed',notas[w.k]?.g===g.id);
-  f.onclick=()=>{anota(w,{g:notas[w.k]?.g===g.id?'':g.id});document.querySelectorAll('.fav').forEach(b=>b.setAttribute('aria-pressed',notas[w.k]?.g===b.dataset.id))};
+  f.setAttribute('aria-label','Favorita: '+g.titulo);f.setAttribute('aria-pressed',favorita(w,g));
+  f.onclick=()=>{favoritar(w,g);f.setAttribute('aria-pressed',favorita(w,g))};
   const a=el('div','acoes');
-  if(g.spotify.length)g.spotify.forEach(l=>a.append(ouvir(app(l.u),'Ouvir no Spotify'+(l.rotulo?', '+l.rotulo:''),l.rotulo)));
-  else a.append(procurar(w,g));
+  toca(a,w,g);
   const topo=el('div','nome');a.append(f);topo.append(d,a);c.append(topo);if(g.texto&&!g.fontes.some(x=>x.citacao))c.append(el('p','com',g.texto));fontes(c,g);return c}
 function botoes(){const w=atual,v=ouvida(w),s=seguinte(w);
   $('marca').textContent=v?'✓ Ouvida':'Marcar como ouvida';$('marca').className='bt largo'+(v?'':' cheio');$('marca').setAttribute('aria-pressed',v);
@@ -212,9 +221,19 @@ function filtra(){const q=norm($('q').value.trim()),s=$('fs').value;let n=0;
 $('fe').append(new Option('Todos os períodos',''),...Object.entries(EPOCAS).map(([v,t])=>new Option(t,v)));
 $('fe').onchange=$('fs').onchange=()=>{filtra();scrollTo(0,0)};$('q').oninput=()=>{filtra();scrollTo(0,0)};
 $('segue').onclick=()=>{const s=seguinte(null);if(s)vai(s.k)};
+/* Aba das gravações favoritas, pelos mesmos períodos da lista. */
+let aba='obras';
+function favoritas(){const f=$('favoritas');f.replaceChildren(...ORDEM.map(e=>{const l=OBRAS.filter(w=>w.e[0]===e).flatMap(w=>(w.g||[]).filter(g=>favorita(w,g)).map(g=>[w,g]));if(!l.length)return '';
+    const s=el('section'),t=el('h2',null,EPOCAS[e]),o=el('ol');t.append(el('span',null,l.length));
+    o.append(...l.map(([w,g])=>{const li=el('li'),b=el('button','ir'),a=el('div','acoes');b.type='button';b.append(el('b',null,g.titulo),el('span','leve',titulo(w)+', '+autor(w)));b.onclick=()=>vai(w.k);toca(a,w,g);li.append(b,a);return li}));
+    s.append(t,o);return s}).filter(Boolean));
+  if(!f.children.length)f.append(el('p','vazio','Nenhuma favorita ainda. Toque no coração ao lado de uma gravação, e ela aparece aqui.'))}
+function mostraAba(a){aba=a;const f=a==='fav';if(f){painel(false);favoritas();const n=$('favoritas').querySelectorAll('li').length;$('quantas').textContent=n+(n===1?' gravação':' gravações');$('limpa').hidden=true}else rodape();
+  $('painelObras').hidden=$('pe').hidden=f;$('favoritas').hidden=!f;$('abaObras').setAttribute('aria-selected',!f);$('abaFav').setAttribute('aria-selected',f)}
+$('abaObras').onclick=()=>{mostraAba('obras');scrollTo(0,0)};$('abaFav').onclick=()=>{mostraAba('fav');scrollTo(0,0)};
 let rolagem=0;
-function mostraLista(){$('obra').hidden=true;$('lista').hidden=false;filtra();scrollTo(0,rolagem);
-  if(atual){const r=linhas.get(atual.k).li;if(!r.hidden){const b=r.getBoundingClientRect();if(b.top<80||b.bottom>innerHeight-90)r.scrollIntoView({block:'center'})}}}
+function mostraLista(){$('obra').hidden=true;$('lista').hidden=false;filtra();mostraAba(aba);scrollTo(0,rolagem);
+  if(atual&&aba==='obras'){const r=linhas.get(atual.k).li;if(!r.hidden){const b=r.getBoundingClientRect();if(b.top<80||b.bottom>innerHeight-90)r.scrollIntoView({block:'center'})}}}
 
 /* Navegação: cada obra tem endereço, e o gesto de voltar funciona. */
 function rota(){const k=decodeURIComponent(location.hash.slice(1)),w=porK.get(k);if(w)mostraObra(w);else mostraLista()}
@@ -238,7 +257,7 @@ $('restaura').onclick=()=>{let o;try{o=JSON.parse($('txt').value)}catch(e){}
   const m=o&&(o.marcas||o),n=(o&&o.notas)||{};let c=0;
   if(m&&typeof m==='object')OBRAS.forEach(w=>{const a=m[w.k],b=n[w.k];
     if(a&&typeof a==='object'){const at=+a.at||Date.now();if(!(marcas[w.k]?.at>at))marcas[w.k]={v:!!a.v,at};c++}
-    if(b&&typeof b==='object'){notas[w.k]={s:+b.s||0,g:String(b.g||''),f:String(b.f||'')};ajusta(w);c++}});
+    if(b&&typeof b==='object'){notas[w.k]={s:+b.s||0,g:String(b.g||''),f:String(b.f||''),...(Array.isArray(b.fs)&&{fs:b.fs.map(String)})};ajusta(w);c++}});
   if(!c){$('bkm').textContent='Esse texto não é um backup desta lista.';return}
   grava(MARCAS,marcas);grava(NOTAS,notas);filtra();$('txt').value='';$('bkm').textContent='Restaurado: '+total()+' obras ouvidas.'};
 navigator.storage?.persist?.().catch(()=>{});
