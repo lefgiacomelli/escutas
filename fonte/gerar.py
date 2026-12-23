@@ -12,6 +12,6 @@ html = (pathlib.Path(__file__).parent / 'modelo.html').read_text(encoding='utf-8
 assert html.count('/*DADOS*/[]') == 1
 html = html.replace('/*DADOS*/[]', blob)
 if '--previa' in sys.argv:
-    html = html.replace("const PREVIA=false", "const PREVIA=true").replace('href="icone.png?v=2"', 'href="../icone.png?v=2"').replace('url(letras/', 'url(../letras/')
+    html = html.replace("const PREVIA=false", "const PREVIA=true").replace('href="icone.png?v=3"', 'href="../icone.png?v=3"').replace('url(letras/', 'url(../letras/')
 pathlib.Path(saida).write_text(html, encoding='utf-8')
 print(len(obras), 'obras,', sum(len(o.get('g', [])) for o in obras), 'gravações em', saida)

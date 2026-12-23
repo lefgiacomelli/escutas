@@ -1,5 +1,5 @@
 // Rede primeiro, para as atualizações chegarem logo; sem rede, usa a última cópia.
-const C='escutas-v3',BASICO=['./','icone.png','letras/alegreya-400-ext.woff2','letras/alegreya-400.woff2','letras/alegreya-500-ext.woff2','letras/alegreya-500.woff2','letras/alegreya-700-ext.woff2','letras/alegreya-700.woff2','letras/jost-400-ext.woff2','letras/jost-400.woff2'];
+const C='escutas-v4',BASICO=['./','icone.png','letras/baskerville-normal.woff2','letras/baskerville-normal-ext.woff2','letras/baskerville-italic.woff2','letras/baskerville-italic-ext.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(BASICO.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('escutas-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const limite=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('demorou')),ms);p.then(r=>{clearTimeout(t);ok(r)},no)});
