@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Escutas Carpeaux</title>
+<link rel="apple-touch-icon" href="icone.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Escutas">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#f4f5f3;--card:#fff;--ink:#17201d;--mute:#5d6a66;--line:#d8ddda;--acc:#1f5c4d;--on:#fff;--f:"Source Sans 3",system-ui,sans-serif;--d:"EB Garamond",Georgia,serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#101513;--card:#19211e;--ink:#e7ece9;--mute:#9aa8a3;--line:#2b3531;--acc:#6fc2a8;--on:#0d1513}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--f);-webkit-text-size-adjust:100%}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+h1,h2,p,ol{margin:0;padding:0}ol{list-style:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tela{max-width:640px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 108px)}
+.topo{position:sticky;top:0;z-index:2;background:var(--bg);margin:0 -16px;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px}
+.linha{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.link{color:var(--acc);min-height:44px;font-weight:600}
+.leve{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.barra{position:fixed;z-index:3;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(env(safe-area-inset-bottom) + 10px)}
+.barra>div{max-width:608px;margin:0 auto;display:flex;gap:10px}
+.bt{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+.bt.cheio{background:var(--acc);border-color:var(--acc);color:var(--on)}.bt.largo{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt:disabled{opacity:.35}#marca{padding:0 6px}#ant,#prox{min-width:50px}@media(max-width:340px){.barra .bt{font-size:16px}.barra>div{gap:6px}}
+/* obra */
+#obra h1{font:600 32px/1.12 var(--d);margin:10px 0 4px;text-wrap:balance}
+#obra .quem{font-size:18px;color:var(--mute);margin-bottom:18px}
+.aviso{border-left:3px solid var(--line);padding-left:12px;color:var(--mute);font-size:16px;margin:0 0 18px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.g .cab{display:flex;gap:8px;align-items:flex-start}.g .cab>div{flex:1;min-width:0}
+.selo{display:block;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:2px}.selo.nao{color:var(--mute)}
+.g h2{font:600 18px/1.3 var(--f)}
+.fav{width:44px;height:44px;margin:-10px -10px 0 0;display:grid;place-items:center;color:var(--mute);flex:none}
+.fav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}.fav[aria-pressed="true"]{color:var(--acc)}.fav[aria-pressed="true"] svg{fill:currentColor}
+.g .com{margin-top:8px}
+.fontes{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);font-size:16px;color:var(--mute)}.fontes li{padding:4px 0}
+.fontes b{font-weight:400}.fontes a{color:var(--acc);text-underline-offset:3px}
+.acoes{display:flex;gap:8px;margin-top:14px}
+.acoes a{flex:1;display:grid;place-items:center;min-height:46px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--acc);color:var(--acc)}
+.acoes a.ouvir{background:var(--acc);color:var(--on)}
+label.nota{display:block;margin-top:22px;font-weight:600}
+textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;font-weight:400;resize:none;field-sizing:content;min-height:76px}
+#instala h1{font:600 32px/1.12 var(--d);margin:40px 0 18px}#instala ol{list-style:decimal;padding-left:24px;margin-top:16px}#instala li{padding:6px 0}#leva{margin-bottom:22px;width:100%}
+/* lista */
+#lista h1{font:600 28px/1.1 var(--d)}
+.busca{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}
+.filtros{display:flex;gap:8px;margin-top:8px}
+.filtros select{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 8px;font-size:16px}
+.filtros select.ativo{border-color:var(--acc);color:var(--acc);font-weight:600}
+#itens li{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+.ck{width:46px;flex:none;display:grid;place-items:center;margin-left:-10px}
+.ck span{width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-size:15px;font-weight:700;color:transparent}
+.ck[aria-pressed="true"] span{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.ir{flex:1;min-width:0;text-align:left;padding:11px 0 12px 4px}
+.ir b{display:block;font:500 20px/1.2 var(--d)}.ir[data-v] b{color:var(--mute)}
+.vazio{padding:32px 0;color:var(--mute)}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(92vw,440px);padding:20px}dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog h2{font:600 24px/1.2 var(--d)}dialog p{margin:8px 0 14px}dialog .bt{width:100%;margin-top:8px}
+#falha{background:var(--ink);color:var(--bg);padding:12px 16px;position:sticky;top:0;z-index:4}
+</style></head><body>
+<p id="falha" role="alert" hidden>Este navegador não está guardando as marcas. Se for uma aba privada, abra numa aba comum.</p>
+<main id="instala" class="tela" hidden>
+  <h1>Escutas Carpeaux</h1>
+  <p id="achou" class="aviso" hidden></p><button id="leva" class="bt" type="button" hidden>Copiar essas marcas</button>
+  <p>Use o app pelo ícone na Tela de Início. O iPhone guarda as marcas do Safari e as do ícone em lugares separados, então aqui a lista fica desligada.</p>
+  <ol><li>Toque em Compartilhar, no Safari.</li><li>Escolha “Adicionar à Tela de Início”.</li><li>Abra sempre pelo ícone Escutas.</li></ol>
+</main>
+<main id="obra" class="tela" hidden>
+  <div class="topo linha"><button id="volta" class="link" type="button">‹ Lista</button><span id="conta" class="leve"></span></div>
+  <h1 id="titulo" tabindex="-1"></h1><p id="autor" class="quem"></p><p id="aviso" class="aviso"></p>
+  <div id="cartoes"></div>
+  <label class="nota">Suas anotações<textarea id="nota" maxlength="2000"></textarea></label>
+  <div class="barra"><div><button id="ant" class="bt" type="button" aria-label="Obra anterior">‹</button><button id="marca" class="bt largo" type="button"></button><button id="prox" class="bt" type="button"></button></div></div>
+</main>
+<main id="lista" class="tela" hidden>
+  <div class="topo"><div class="linha"><h1>Escutas Carpeaux</h1><button id="abre" class="link" type="button">Backup</button></div>
+    <input id="q" class="busca" type="search" placeholder="Obra ou compositor" aria-label="Buscar obra ou compositor">
+    <div class="filtros"><select id="fe" aria-label="Época"></select><select id="fs" aria-label="Situação"><option value="">Todas as obras</option><option value="n">Não ouvidas</option><option value="s">Ouvidas</option></select></div></div>
+  <p id="resumo" class="leve" style="padding:6px 0"></p>
+  <ol id="itens"></ol><p id="vazio" class="vazio" hidden>Nenhuma obra com esses filtros.</p>
+  <div class="barra"><div><button id="segue" class="bt cheio largo" type="button"></button></div></div>
+</main>
+<dialog id="bk" aria-labelledby="bkt"><h2 id="bkt">Backup</h2>
+  <p id="bkm" role="status"></p>
+  <textarea id="txt" rows="3" autocapitalize="off" spellcheck="false" aria-label="Texto do backup" placeholder="Para restaurar, cole aqui o texto copiado"></textarea>
+  <button id="copia" class="bt cheio" type="button">Copiar marcas e anotações</button>
+  <button id="restaura" class="bt" type="button">Restaurar do texto colado</button>
+  <button id="fecha" class="bt" type="button">Fechar</button>
+  <p id="off" class="leve" style="margin:14px 0 0"></p>
+</dialog>
+<script>
+const OBRAS=/*DADOS*/[];
+const PREVIA=false;
+const EPOCAS={renascenca:'Idade Média e Renascença',barroco:'Barroco',classicismo:'Classicismo',romantismo:'Romantismo',modernismo:'Modernismo'};
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const porK=new Map(OBRAS.map(w=>[w.k,w]));
+
+/* Memória do aparelho. A prévia trabalha numa cópia e não toca nas marcas do app. */
+const MARCAS='escutas-carpeaux-v1',NOTAS='escutas-carpeaux-notas-v1',SUF=PREVIA?'-previa':'';
+const le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const grava=(k,v)=>{try{localStorage.setItem(k+SUF,JSON.stringify(v))}catch(e){$('falha').hidden=false}};
+const marcas=le(MARCAS+SUF)||le(MARCAS)||{},notas=le(NOTAS+SUF)||le(NOTAS)||{};
+const ouvida=w=>!!marcas[w.k]?.v;
+/* Versões anteriores guardavam a gravação preferida por extenso. */
+function ajusta(w){const n=notas[w.k];if(!n?.g||(w.g||[]).some(g=>g.id===n.g))return;
+  const a=(w.g||[]).find(g=>norm(n.g).startsWith(norm(g.titulo)));if(a)n.g=a.id;else{n.f=[n.g,n.f].filter(Boolean).join('. ');n.g=''}}
+OBRAS.forEach(ajusta);grava(MARCAS,marcas);grava(NOTAS,notas);
+const autor=w=>({Monteverde:'Monteverdi',Schuetz:'Schütz',Pergolese:'Pergolesi','Orlandus Lassus':'Lassus'})[w.c]||w.c.replace(/\s*†/,'');
+const app=u=>{const m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(album|track|artist)\/([A-Za-z0-9]+)/);return m?'spotify:'+m[1]+':'+m[2]:u};
+const procura=(w,g)=>'spotify:search:'+encodeURIComponent([autor(w),w.t.replace(/\(.*?\)|†/g,'').trim(),g?g.titulo:''].join(' ').trim());
+function marcar(w,v){marcas[w.k]={v,at:Date.now()};grava(MARCAS,marcas)}
+function anota(w,m){const n={s:0,g:'',f:'',...notas[w.k],...m};if(n.s||n.g||n.f)notas[w.k]=n;else delete notas[w.k];grava(NOTAS,notas)}
+
+/* Filtros valem para a lista e para "Próxima". */
+let atual=null;
+const passa=w=>{const e=$('fe').value;return !e||w.e.includes(e)};
+const base=()=>{const l=OBRAS.filter(passa);return l.length?l:OBRAS};
+function seguinte(w){const l=base(),i=w?OBRAS.indexOf(w):-1,ok=x=>x!==w&&!ouvida(x)&&!x.none;
+  return l.find(x=>OBRAS.indexOf(x)>i&&ok(x))||l.find(ok)}
+const total=()=>OBRAS.filter(ouvida).length;
+
+/* Tela da obra */
+const ROT={primeira:'Primeira escolha',concorrente:'',emblematica:'Emblemática',provisoria:'Indicação provisória'};
+function cartao(w,g){
+  const c=el('article','g'),cab=el('div','cab'),d=el('div'),r=[g.tipo==='primeira'&&w.estado!=='conferida'?'':ROT[g.tipo],g.hip===false?'não historicamente informada':''].filter(Boolean).join(', ');
+  if(r)d.append(el('span','selo'+(g.tipo==='primeira'?'':' nao'),r[0].toUpperCase()+r.slice(1)));
+  d.append(el('h2',null,g.titulo));const s=[g.selo,g.ano].filter(Boolean).join(', ');if(s)d.append(el('p','leve',s));
+  const f=el('button','fav');f.type='button';f.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1z"/></svg>';
+  f.setAttribute('aria-label','Minha preferida: '+g.titulo);f.dataset.id=g.id;f.setAttribute('aria-pressed',notas[w.k]?.g===g.id);
+  f.onclick=()=>{anota(w,{g:notas[w.k]?.g===g.id?'':g.id});document.querySelectorAll('.fav').forEach(b=>b.setAttribute('aria-pressed',notas[w.k]?.g===b.dataset.id))};
+  cab.append(d,f);c.append(cab);
+  if(g.texto)c.append(el('p','com',g.texto));
+  const p=el('ol','fontes');p.setAttribute('aria-label','Fontes');
+  g.fontes.forEach(x=>{const li=el('li');
+    if(/^https:\/\//.test(x.url)){const a=el('a',null,x.nome);a.href=x.url;a.target='_blank';a.rel='noopener';li.append(a)}else li.append(el('b',null,x.nome));
+    const v=[x.veredito,x.lido==='trecho'?'(só trecho lido)':''].filter(Boolean).join(' ');if(v)li.append(x.veredito?': ':' ',v[0].toLowerCase()+v.slice(1));p.append(li)});
+  if(!g.fontes.length)p.append(el('li',null,'Sem fonte conferida'));
+  c.append(p);
+  const a=el('div','acoes');
+  if(g.spotify.length)g.spotify.forEach(l=>{const b=el('a','ouvir',l.rotulo?'Ouvir '+l.rotulo.toLowerCase():'Ouvir no Spotify');b.href=app(l.u);a.append(b)});
+  else{const b=el('a',null,'Procurar no Spotify');b.href=procura(w,g);a.append(b)}
+  c.append(a);return c}
+function botoes(){const w=atual,v=ouvida(w),s=seguinte(w);
+  $('marca').textContent=v?'✓ Ouvida':'Marcar como ouvida';$('marca').className='bt largo'+(v?'':' cheio');$('marca').setAttribute('aria-pressed',v);
+  $('prox').textContent=v?'Próxima ›':'›';$('prox').className='bt'+(v?' cheio':'');$('prox').setAttribute('aria-label','Próxima obra não ouvida');$('prox').disabled=!s;
+  $('ant').disabled=!antes(w);$('conta').textContent=total()+' de '+OBRAS.length+' ouvidas'}
+const antes=w=>base().filter(x=>OBRAS.indexOf(x)<OBRAS.indexOf(w)).pop();
+function mostraObra(w){atual=w;$('lista').hidden=true;$('obra').hidden=false;
+  $('titulo').textContent=w.t;$('autor').textContent=autor(w)+', '+w.y;const av=[w.aviso,w.estado==='triagem'?'Indicações iniciais, ainda por conferir.':''].filter(Boolean).join(' ');$('aviso').textContent=av;$('aviso').hidden=!av;
+  $('cartoes').replaceChildren(...(w.g||[]).map(g=>cartao(w,g)));
+  if(!w.g&&!w.none){const c=el('article','g');c.append(el('p',null,'Ainda sem gravação indicada.'));const a=el('div','acoes'),b=el('a',null,'Procurar no Spotify');b.href=procura(w);a.append(b);c.append(a);$('cartoes').append(c)}
+  $('nota').value=notas[w.k]?.f||'';botoes();scrollTo(0,0)}
+$('marca').onclick=()=>{marcar(atual,!ouvida(atual));botoes()};
+$('prox').onclick=()=>{const s=seguinte(atual);if(s)vai(s.k,true)};
+$('ant').onclick=()=>{const s=antes(atual);if(s)vai(s.k,true)};
+$('nota').oninput=()=>anota(atual,{f:$('nota').value});
+$('volta').onclick=()=>vai('');
+
+/* Lista */
+const linhas=new Map();
+OBRAS.forEach(w=>{const li=el('li'),ck=el('button','ck'),ir=el('button','ir');ck.type=ir.type='button';ck.append(el('span',null,'✓'));ck.setAttribute('aria-label','Ouvida: '+w.t);
+  ir.append(el('b',null,w.t),el('span','leve',autor(w)+', '+w.y));ir.onclick=()=>vai(w.k);
+  ck.onclick=()=>{marcar(w,!ouvida(w));pinta(w);rodape()};li.append(ck,ir);linhas.set(w.k,{li,ck,ir,txt:norm(w.t+' '+w.c+' '+autor(w)+' '+w.y)})});
+$('itens').append(...[...linhas.values()].map(x=>x.li));
+function pinta(w){const x=linhas.get(w.k),v=ouvida(w);x.ck.setAttribute('aria-pressed',v);x.ir.toggleAttribute('data-v',v)}
+function rodape(){const s=seguinte(null);$('segue').hidden=!s;if(s)$('segue').textContent='Continuar: '+s.t;
+  const l=base();$('resumo').textContent=l.filter(ouvida).length+' de '+l.length+' ouvidas'}
+function filtra(){const q=norm($('q').value.trim()),s=$('fs').value;let n=0;
+  OBRAS.forEach(w=>{const x=linhas.get(w.k),ok=passa(w)&&(!s||ouvida(w)===(s==='s'))&&(!q||x.txt.includes(q));x.li.hidden=!ok;n+=ok;pinta(w)});
+  $('vazio').hidden=!!n;['fe','fs'].forEach(i=>$(i).classList.toggle('ativo',!!$(i).value));rodape()}
+$('fe').append(new Option('Todas as épocas',''),...Object.entries(EPOCAS).map(([v,t])=>new Option(t,v)));
+$('fe').onchange=$('fs').onchange=()=>{filtra();scrollTo(0,0)};$('q').oninput=filtra;
+$('segue').onclick=()=>{const s=seguinte(null);if(s)vai(s.k)};
+let rolagem=0;
+function mostraLista(){$('obra').hidden=true;$('lista').hidden=false;filtra();scrollTo(0,rolagem);
+  if(atual){const r=linhas.get(atual.k).li;if(!r.hidden){const b=r.getBoundingClientRect();if(b.top<220||b.bottom>innerHeight-90)r.scrollIntoView({block:'center'})}}}
+
+/* Navegação: cada obra tem endereço, e o gesto de voltar funciona. */
+function rota(){const k=decodeURIComponent(location.hash.slice(1)),w=porK.get(k);if(w)mostraObra(w);else mostraLista()}
+function vai(k,troca){if(!$('lista').hidden)rolagem=scrollY;const u='#'+encodeURIComponent(k);history[troca?'replaceState':'pushState'](null,'',u);rota()}
+addEventListener('popstate',rota);
+/* No iPhone, a lista só funciona pelo ícone, para as marcas não se dividirem entre o Safari e ele. */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+if(!PREVIA&&IOS&&!navigator.standalone){$('instala').hidden=false;removeEventListener('popstate',rota);
+  if(total()){$('achou').hidden=$('leva').hidden=false;$('achou').textContent='Há '+total()+(total()>1?' obras marcadas':' obra marcada')+' aqui no Safari. Copie, abra o ícone e, na lista, toque em Backup para restaurar.';
+    $('leva').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({marcas,notas}));$('leva').textContent='✓ Copiado'}catch(e){$('leva').textContent='O Safari não deixou copiar'}}}}
+else{const s=seguinte(null);history.replaceState(null,'','#');if(s)vai(s.k);else rota()}
+
+/* Backup */
+$('abre').onclick=async()=>{$('txt').value='';$('bkm').textContent='Copie de vez em quando e guarde numa nota.';$('off').textContent='';$('bk').showModal();
+  const ok='caches' in window&&await caches.match(new URL('./',location.href.split('#')[0]).href).catch(()=>null);
+  $('off').textContent=ok?'Pronto para abrir sem internet.':'Ainda não está pronto para abrir sem internet.'};
+$('fecha').onclick=()=>$('bk').close();
+$('copia').onclick=async()=>{const t=JSON.stringify({marcas,notas});try{await navigator.clipboard.writeText(t);$('bkm').textContent='Copiado: '+total()+' obras ouvidas. Cole numa nota.'}
+  catch(e){$('txt').value=t;$('txt').focus();$('txt').select();$('bkm').textContent='Copie o texto selecionado e cole numa nota.'}};
+$('restaura').onclick=()=>{let o;try{o=JSON.parse($('txt').value)}catch(e){}
+  const m=o&&(o.marcas||o),n=(o&&o.notas)||{};let c=0;
+  if(m&&typeof m==='object')OBRAS.forEach(w=>{const a=m[w.k],b=n[w.k];
+    if(a&&typeof a==='object'){const at=+a.at||Date.now();if(!(marcas[w.k]?.at>at))marcas[w.k]={v:!!a.v,at};c++}
+    if(b&&typeof b==='object'){notas[w.k]={s:+b.s||0,g:String(b.g||''),f:String(b.f||'')};ajusta(w);c++}});
+  if(!c){$('bkm').textContent='Esse texto não é um backup desta lista.';return}
+  grava(MARCAS,marcas);grava(NOTAS,notas);filtra();$('txt').value='';$('bkm').textContent='Restaurado: '+total()+' obras ouvidas.'};
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
