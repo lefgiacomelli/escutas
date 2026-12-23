@@ -11,6 +11,7 @@
 :root{--bg:#f4f5f3;--card:#fff;--ink:#17201d;--mute:#5d6a66;--line:#d8ddda;--acc:#1f5c4d;--hi:#e6f0ec;--f:"Source Sans 3",system-ui,sans-serif;--d:"EB Garamond",Georgia,serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101513;--card:#171e1b;--ink:#e7ece9;--mute:#9aa8a3;--line:#2b3531;--acc:#6fc2a8;--hi:#1b2b26;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#101513;--card:#171e1b;--ink:#e7ece9;--mute:#9aa8a3;--line:#2b3531;--acc:#6fc2a8;--hi:#1b2b26;color-scheme:dark}
+[hidden]{display:none!important}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--f);-webkit-text-size-adjust:100%}
 header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
 .wrap{max-width:640px;margin:0 auto}h1{font:600 24px/1.1 var(--d);margin:0}
@@ -20,6 +21,10 @@ header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px so
 .ctl button,.ctl input{min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 12px}
 .ctl input{flex:1;min-width:0}#next{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
 #only[aria-pressed="true"]{background:var(--hi);border-color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#gh{border:1px solid var(--line);background:var(--card);border-radius:18px;min-height:36px;padding:0 12px;font-size:13px;color:var(--mute)}
+#gh[data-s="ok"]{color:var(--acc)}#gh[data-s="err"],#gh[data-s="off"]{color:var(--ink);border-color:var(--acc);font-weight:600}
+#ghp{margin-top:10px;font-size:14px}#ghp p{margin:0 0 8px}#ghp .ctl{margin-bottom:4px}
 #msg{font-size:13px;color:var(--mute);margin-top:6px}#msg:empty{display:none}
 main{padding:0 16px calc(env(safe-area-inset-bottom) + 70vh)}
 ol{list-style:none;margin:0;padding:0}
@@ -37,8 +42,9 @@ li.done .t{color:var(--mute)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
 </head><body>
-<header><div class="wrap"><h1>Escutas Carpeaux</h1><div id="count"></div><div class="bar"><i id="fill"></i></div>
+<header><div class="wrap"><div class="top"><h1>Escutas Carpeaux</h1><button id="gh" type="button" aria-expanded="false" aria-controls="ghp"></button></div><div id="count"></div><div class="bar"><i id="fill"></i></div>
 <div class="ctl"><button id="next" type="button">Próxima</button><button id="only" type="button" aria-pressed="false">Só pendentes</button><input id="q" type="search" placeholder="Buscar" aria-label="Buscar obra ou compositor"></div>
+<form id="ghp" hidden><p id="ght"></p><div class="ctl" id="ghi"><input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole a chave" aria-label="Chave do GitHub"><button type="submit">Conectar</button></div><div class="ctl"><button id="ghx" type="button">Desconectar</button></div></form>
 <div id="msg" role="status"></div></div></header>
 <main><div class="wrap"><ol id="list"></ol><p class="ctl" style="margin-top:20px"><button id="bk" type="button">Copiar marcas</button><button id="rs" type="button">Restaurar marcas</button></p></div></main>
 <script>
@@ -76,18 +82,57 @@ async function toggle(w){
   if(v&&openKey===w.k){const i=DATA.indexOf(w);const n=DATA.slice(i+1).find(x=>!done(x.k)&&!x.none)||nextW();if(n){open(n.k);filter();els[n.k].li.scrollIntoView({block:'start',behavior:'smooth'})}}
   else filter();
   push(w.k)}
-function push(){}
+// Marcas no GitHub: repositório privado, um arquivo; em conflito vale a marca mais recente.
+const REPO='https://api.github.com/repos/lefgiacomelli/escutas-marcas',ARQ=REPO+'/contents/marcas.json',TK='escutas-carpeaux-chave';
+let tok='';try{tok=localStorage.getItem(TK)||''}catch(e){}
+let timer=0,busy=false,again=false;
+const ghs=(s,t)=>{$('gh').dataset.s=s;$('gh').textContent=t};
+const api=(u,o={})=>fetch(u,{cache:'no-store',...o,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
+const fail=r=>Object.assign(new Error('GitHub '+r.status),{status:r.status});
+const newer=(a,b)=>!b||(a.at||0)>(b.at||0);
+async function round(){
+  const g=await api(ARQ);let sha,rem={};
+  if(g.ok){const j=await g.json();sha=j.sha;rem=JSON.parse(atob(j.content.replace(/\s/g,''))||'{}')}
+  else if(g.status===404){const c=await api(REPO);if(!c.ok)throw fail(c)}
+  else throw fail(g);
+  let got=false;
+  Object.keys(rem).forEach(k=>{if(newer(rem[k],st[k])){st[k]=rem[k];got=true;if(els[k])paint(els[k].w)}});
+  if(got){save();summary();filter();if(!touched)go()}
+  if(!Object.keys(st).some(k=>newer(st[k],rem[k])))return true;
+  const body=JSON.stringify(st).replace(/[\u0080-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+  const p=await api(ARQ,{method:'PUT',body:JSON.stringify({message:'Atualiza marcas',content:btoa(body),sha})});
+  if(p.ok)return true;
+  if(p.status===409||p.status===422)return false;
+  throw fail(p)}
+async function sync(){
+  clearTimeout(timer);
+  if(!tok){ghs('off','Salvar no GitHub');return}
+  if(busy){again=true;return}
+  busy=true;ghs('run','Salvando…');
+  try{let ok=false;for(let i=0;i<4&&!ok;i++)ok=await round();if(!ok)throw new Error('conflito');ghs('ok','✓ Salvo no GitHub')}
+  catch(e){const s=e.status;ghs('err',s===401||s===404||s===403?'Rever chave':'Não salvo');
+    $('msg').textContent=s===401?'O GitHub recusou a chave. Crie outra e cole de novo.':s===404?'A chave não alcança o repositório escutas-marcas.':s===403?'A chave não tem permissão para gravar (Contents: Read and write).':'Sem conexão com o GitHub. A marca está neste aparelho e será enviada depois.';
+    busy=false;again=false;return}
+  $('msg').textContent='';busy=false;if(again){again=false;sync()}}
+function push(){if(!tok)return;clearTimeout(timer);ghs('run','Salvando…');timer=setTimeout(sync,1200)}
+function panel(show){$('ghp').hidden=!show;$('gh').setAttribute('aria-expanded',show);$('ghx').parentNode.hidden=!tok;
+  $('ght').textContent=tok?'As marcas são salvas no seu repositório privado. Para trocar a chave, cole a nova.':'Cole a chave do GitHub para salvar as marcas no seu repositório privado.'}
 DATA.forEach(w=>{const li=el('li'),ck=el('button','ck'),hd=el('button','hd');ck.type=hd.type='button';ck.id='ck-'+w.k;hd.id='hd-'+w.k;
   ck.append(el('span',null,'✓'));ck.setAttribute('aria-label','Marcar como ouvida: '+w.t);
   hd.append(el('span','t',w.t),el('span','s',w.y+' · '+w.c));hd.setAttribute('aria-expanded','false');
   ck.onclick=()=>toggle(w);hd.onclick=()=>{touched=true;open(openKey===w.k?null:w.k)};
   li.append(ck,hd);$('list').append(li);els[w.k]={li,ck,hd,w};paint(w)});
 $('next').onclick=go;
+$('gh').onclick=()=>{panel($('ghp').hidden);if(tok&&$('gh').dataset.s==='err')sync()};
+$('ghp').onsubmit=e=>{e.preventDefault();const t=$('tok').value.trim();if(!t)return;tok=t;try{localStorage.setItem(TK,t)}catch(x){}$('tok').value='';$('msg').textContent='';panel(false);sync()};
+$('ghx').onclick=()=>{tok='';try{localStorage.removeItem(TK)}catch(x){}panel(false);$('msg').textContent='';sync()};
+addEventListener('online',()=>sync());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'||$('gh').dataset.s==='run')sync()});
 $('only').onclick=()=>{only=!only;$('only').setAttribute('aria-pressed',only);filter()};
 $('q').oninput=filter;
 ['touchstart','wheel','keydown'].forEach(t=>addEventListener(t,()=>touched=true,{passive:true}));
 new ResizeObserver(()=>document.documentElement.style.setProperty("--h",document.querySelector("header").offsetHeight+"px")).observe(document.querySelector("header"));
-summary();setTimeout(go,60);
+summary();setTimeout(go,60);sync();
 $('bk').onclick=async()=>{const t=JSON.stringify(st);try{await navigator.clipboard.writeText(t);$('msg').textContent='Cópia das marcas feita. Cole numa nota.'}catch(e){prompt('Copie o texto:',t)}};
-$('rs').onclick=()=>{const t=prompt('Cole aqui a cópia das marcas:');if(!t)return;try{const o=JSON.parse(t);DATA.forEach(w=>{const r=o[w.k];if(r){st[w.k]={v:!!r.v,at:r.at||Date.now()};paint(w)}});save();summary();go()}catch(e){$('msg').textContent='Esse texto não é uma cópia válida.'}};
+$('rs').onclick=()=>{const t=prompt('Cole aqui a cópia das marcas:');if(!t)return;try{const o=JSON.parse(t);DATA.forEach(w=>{const r=o[w.k];if(r){st[w.k]={v:!!r.v,at:Date.now()};paint(w)}});save();summary();go();push()}catch(e){$('msg').textContent='Esse texto não é uma cópia válida.'}};
 </script></body></html>
