@@ -595,9 +595,19 @@
   "pagina": "225"
  },
  {
+  "k": "1882-wagner-parsifal",
+  "citacao": "[…] essas suas artes teatrais produziram, até o fim, grande música. […] Parsifal ainda é uma obra-prima, embora um final sem conclusão.",
+  "pagina": "214"
+ },
+ {
   "k": "1885-brahms-sinfonia-n-o-4-em-mi-menor",
   "citacao": "[…] termina com uma Chacona (outros acreditam reconhecer uma Passacaglia), grandiosamente obstinada como o ritmo implacável da Morte.",
   "pagina": "242"
+ },
+ {
+  "k": "1885-bruckner-sinfonia-n-o-8-em-do-menor",
+  "citacao": "A maior de todas é, conforme consenso geral, a Sinfonia n.º 8 em dó menor (1885), pela extensão inusitada e pela profundidade emocional.",
+  "pagina": "218"
  },
  {
   "k": "1887-verdi-otello",
@@ -610,9 +620,54 @@
   "pagina": "230"
  },
  {
+  "k": "1893-tchaikovsky-sinfonia-n-o-6-patetica",
+  "citacao": "A crítica francesa tem severamente condenado essa obra rapsódica, de incontrolada efusão de sentimentos.",
+  "pagina": "199"
+ },
+ {
+  "k": "1895-dvorak-concerto-para-violoncelo-e-orquestra",
+  "citacao": "[…] é o maior exemplo desse gênero raro; e basta dizer que o severo e implacável Brahms, mestre da estrutura musical perfeita, se entusiasmou por essa obra, embora também fosse mais melodiosa que bem estruturada.",
+  "pagina": "191"
+ },
+ {
+  "k": "1897-puccini-la-boheme",
+  "citacao": "Valores musicais muito superiores estão encerrados em La Bohème (1897); mas não a estes deve a obra o sucesso permanente e, sim, ao sentimentalismo barato.",
+  "pagina": "236"
+ },
+ {
+  "k": "1902-debussy-pelleas-et-melisande",
+  "citacao": "É obra de um antiwagneriano que não teria sido possível se não houvesse antes Tristão e Isolda. Uma obra-prima inteiramente nova, tão singular que ninguém jamais escreveu semelhante […]",
+  "pagina": "269"
+ },
+ {
+  "k": "1904-janacek-jenufa",
+  "citacao": "É uma obra-prima […]. Mas a ligação muito íntima entre a linguagem musical de Janácek e a língua tcheca sempre será um obstáculo para a apreciação justa da sua arte no estrangeiro.",
+  "pagina": "274"
+ },
+ {
   "k": "1905-debussy-la-mer",
   "citacao": "Não precisa das orquestras enormes de um Berlioz ou de um Richard Strauss para dar a impressão de La Mer (1905), sua obra mais impressionista […]",
   "pagina": "270"
+ },
+ {
+  "k": "1908-mahler-das-lied-von-der-erde-cantico-da-terra",
+  "citacao": "[…] recordações felizes da juventude e Beleza; e, como último movimento, uma “Despedida” que é a música mais comovente que no século XX foi escrita.",
+  "pagina": "261"
+ },
+ {
+  "k": "1911-richard-strauss-der-rosenkavalier-o-cavaleiro-das-rosas",
+  "citacao": "É uma comédia, muito humana, com um pensamento trágico (o envelhecimento da marechala) no fundo. O século XX ouviu, depois, música mais profunda; mas nunca mais uma música tão saturada de cultura e beleza.",
+  "pagina": "264"
+ },
+ {
+  "k": "1912-ravel-daphnis-et-chloe",
+  "citacao": "[…] realiza aquela música “mediterrânea” da qual sonhava Nietzsche; que teria reconhecido em Ravel “seu mestre”.",
+  "pagina": "285"
+ },
+ {
+  "k": "1912-schoenberg-pierrot-lunaire",
+  "citacao": "O efeito não é “bárbaro”, como o do Sacre du Printemps que é do ano seguinte; antes é produto de um intelectualismo requintado que precisa de sonoridades inéditas para manifestar angústias inéditas.",
+  "pagina": "321"
  },
  {
   "k": "1913-stravinsky-le-sacre-du-printemps",
@@ -628,5 +683,25 @@
   "k": "1923-villa-lobos-noneto",
   "citacao": "[…] é como o programa do folclorismo do mestre.",
   "pagina": "304–305"
+ },
+ {
+  "k": "1930-stravinsky-symphonie-des-psaumes",
+  "citacao": "Esse Canticum novum é realmente “novo”, bastante áspero e dissonante, mas de perfeita dignidade e de sincera emoção religiosa.",
+  "pagina": "292"
+ },
+ {
+  "k": "1935-alban-berg-concerto-para-violino-e-orquestra",
+  "citacao": "Esse Concerto é um dos pontos altos da música nova e de toda a música; o que já foi geralmente reconhecido.",
+  "pagina": "326"
+ },
+ {
+  "k": "1937-bartok-musica-para-cordas-percussao-e-celesta",
+  "citacao": "[…] uma das mais belas, a Música para Cordas, Percussão e Celesta (1937), uma das obras capitais da música moderna.",
+  "pagina": "298"
+ },
+ {
+  "k": "1938-villa-lobos-bachianas-brasileiras-n-o-5",
+  "citacao": "É uma síntese sui generis e, por todos os motivos, admirável.",
+  "pagina": "305"
  }
 ]

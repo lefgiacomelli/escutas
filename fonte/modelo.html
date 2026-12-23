@@ -200,10 +200,11 @@ function fontes(c,g){
 /* Rótulo curto é volume; comprido é ressalva sobre o link, que vai por extenso no cartão. */
 const ressalva=l=>(l.rotulo||'').length>16;
 function toca(a,w,g){if(g.spotify.length)g.spotify.forEach(l=>a.append(ouvir(app(l.u),'Ouvir no Spotify'+(l.rotulo?', '+l.rotulo:''),ressalva(l)?'A confirmar':l.rotulo)));else a.append(procurar(w,g))}
+const tempo=m=>!m?'':[m>=60?Math.floor(m/60)+'\u00a0h':'',m%60?m%60+'\u00a0min':''].filter(Boolean).join('\u00a0');
 function cartao(w,g){
   const c=el('article','g'+(g.tipo==='primeira'&&w.estado==='conferida'?' um':'')),d=el('div'),r=[g.tipo==='primeira'&&w.estado!=='conferida'?'':ROT[g.tipo],g.hip===false?'não historicamente informada':''].filter(Boolean).join(', ');
   if(r)d.append(el('span','selo',r[0].toUpperCase()+r.slice(1)));
-  d.append(el('h2',null,g.titulo));const s=[g.selo,g.ano].filter(Boolean).join(', ');if(s)d.append(el('p','leve',s));
+  d.append(el('h2',null,g.titulo));const s=[g.selo,g.ano,tempo(g.duracao)].filter(Boolean).join(', ');if(s)d.append(el('p','leve',s));
   const f=el('button','fav');f.type='button';f.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1z"/></svg>';
   f.setAttribute('aria-label','Favorita: '+g.titulo);f.setAttribute('aria-pressed',favorita(w,g));
   f.onclick=()=>{favoritar(w,g);f.setAttribute('aria-pressed',favorita(w,g))};
