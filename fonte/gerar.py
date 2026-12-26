@@ -13,6 +13,13 @@ assert livro.keys() <= {o['k'] for o in obras}, 'citação do livro sem obra'
 for o in obras:
     if o['k'] in livro:
         o['l'] = livro[o['k']]
+tempos = json.loads((pathlib.Path(__file__).parent / 'duracoes.json').read_text(encoding='utf-8'))
+tempos = {d['k']: d for d in tempos}
+assert tempos.keys() == {o['k'] for o in obras}, 'obra sem linha em duracoes.json, ou linha sem obra'
+for o in obras:
+    d = tempos[o['k']]
+    if d['min'] or d.get('nota'):
+        o['d'] = [d['min'] or 0, d.get('nota', '')]
 blob = json.dumps(obras, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 html = (pathlib.Path(__file__).parent / 'modelo.html').read_text(encoding='utf-8')
 assert html.count('/*DADOS*/[]') == 1
