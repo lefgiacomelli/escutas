@@ -5,6 +5,8 @@ dados, saida = sys.argv[1:3]
 obras = json.loads(pathlib.Path(dados).read_text(encoding='utf-8'))
 assert len({o['k'] for o in obras}) == len(obras), 'obra repetida'
 for o in obras:
+    if not o.get('g'):  # lista vazia vale como obra ainda sem gravação
+        o.pop('g', None)
     ids = [g['id'] for g in o.get('g', [])]
     assert len(set(ids)) == len(ids), ('gravação repetida', o['k'])
     # A página só abre endereços https; as revistas atendem nos dois.
