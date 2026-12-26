@@ -161,8 +161,8 @@
  },
  {
   "k": "1707-alessandro-scarlatti-mitridate",
-  "citacao": "",
-  "pagina": ""
+  "citacao": "E Mitridate realmente é uma obra-prima, também pela expressão dramática nos recitativos; ressurgiu vitoriosamente no Festival de Bordéus em 1962.",
+  "pagina": "42"
  },
  {
   "k": "1707-astorga-stabat-mater",
@@ -206,8 +206,8 @@
  },
  {
   "k": "1717-alessandro-scarlatti-la-vergine-addolorata",
-  "citacao": "",
-  "pagina": ""
+  "citacao": "Em La Vergine addolorata (1717) há certas árias a propósito das quais já foi lembrado o nome de Bach.",
+  "pagina": "41"
  },
  {
   "k": "1717-couperin-pieces-pour-le-clavecin-ii",
@@ -355,6 +355,11 @@
   "pagina": "57"
  },
  {
+  "k": "1730-domenico-scarlatti-pieces-de-clavecin",
+  "citacao": "Domenico Scarlatti foi homem de extraordinária imaginação harmônica, aventurando-se a modulações nunca antes ousadas; e foi o primeiro que imprimiu a peças de música instrumental os efeitos de fortes contrastes dramáticos.",
+  "pagina": "54"
+ },
+ {
   "k": "1730-bach-motete-singet-dem-herrn-ein-neues-lied-cantai-um-n",
   "citacao": "Mas são as expressões mais profundas do seu “misticismo gótico”. Sobretudo Jesus meine Freude […] e Singet dem Herrn ein neues Lied […] são obras de valor inexcedível, a mais comovente música (capela) que existe.",
   "pagina": "69"
@@ -380,6 +385,11 @@
   "pagina": "76"
  },
  {
+  "k": "1732-leo-la-morte-dabele",
+  "citacao": "[…] reúne estilo polifônico e expressão dramática, às vezes teatral. Os coros no fim das duas partes da obra […] são solenes e comoventes ao mesmo tempo, com um pouco de sentimentalismo que lembra a proximidade da época pré-romântica.",
+  "pagina": "47"
+ },
+ {
   "k": "1733-pergolese-la-serva-padrona",
   "citacao": "É uma pequenina obra-prima, com apenas dois papéis: a criada graciosa e astuta que, com truques inofensivos e alegres, conquista o amor do seu patrão.",
   "pagina": "43"
@@ -388,6 +398,11 @@
   "k": "1733-rameau-hippolyte-et-aricie",
   "citacao": "Não há nada de menos parecido com a ópera (no entanto contemporânea) de Handel do que os recitativos de Rameau, sóbrios e dramáticos, perfeitamente adaptados ao gênio da língua francesa.",
   "pagina": "104"
+ },
+ {
+  "k": "1734-bach-cantata-n-o-53-schlage-doch-gewuenschte-stunde-ven",
+  "citacao": "Há Cantatas, e são muitas, nas quais se manifesta a fé calma e imperturbável: […] n.º 53, Schlage doch, gewuenschte Stunde (Venha Hora Desejada, 1734) […].",
+  "pagina": "71"
  },
  {
   "k": "1734-bach-weihnachtsoratorium-oratorio-de-natal",
@@ -405,9 +420,19 @@
   "pagina": "104"
  },
  {
+  "k": "1736-bach-preludio-e-fuga-em-si-bemol-menor",
+  "citacao": "E algumas são gigantescas: […] o Prelúdio e Fuga em si bemol menor (1736) […]. Nessas obras organísticas de Bach está realizada a suprema ambição da época barroca: a conquista do espaço pela música.",
+  "pagina": "70"
+ },
+ {
   "k": "1736-bach-concerto-para-piano-e-orquestra-em-re-menor",
   "citacao": "Impressão fortemente beethoveniana dá o grande Concerto para piano e orquestra em ré menor (1736), de força quase demoníaca, no qual a revolta e tempestade dos elementos se calmam, enfim, num movimento polifônico que parece querer refletir a harmonia das esferas.",
   "pagina": "78"
+ },
+ {
+  "k": "1736-handel-alexanders-feast",
+  "citacao": "Uma cantata profana em grandes dimensões é Alexander’s Feast (1736), composição da conhecida ode de Dryden em homenagem à arte da música.",
+  "pagina": "64"
  },
  {
   "k": "1736-pergolese-stabat-mater",
@@ -440,9 +465,19 @@
   "pagina": "65"
  },
  {
+  "k": "1740-handel-lallegro-e-il-penseroso",
+  "citacao": "Já é anglicíssima uma outra obra que se costuma chamar de “oratório profano”: L’Allegro e il Penseroso (1740), composição do maravilhoso poema de Milton, suprema homenagem do músico anglicizado a “England’s green and pleasant land”.",
+  "pagina": "64"
+ },
+ {
   "k": "1740-domenico-scarlatti-esercizi-per-il-cembalo",
   "citacao": "Pois Domenico Scarlatti, embora só pretendendo escrever exercícios, chegou a alturas inesperadas. Sua imaginação inesgotável, sua “fantasia” realmente fantástica, seu temperamento fogoso levaram-no a entrar em terreno novo.",
   "pagina": "54"
+ },
+ {
+  "k": "1742-handel-samson",
+  "citacao": "É digno do texto de Milton; e a ária “Total Eclipse”, a cegueira de Samson, é das melodias mais sentidas que Handel inventou, ele também predestinado a perder, nos últimos anos da vida, a vista.",
+  "pagina": "65"
  },
  {
   "k": "1742-handel-the-messias",
@@ -455,14 +490,49 @@
   "pagina": "74"
  },
  {
+  "k": "1742-carl-philipp-emanuel-bach-sonatas-para-piano-dedicadas-",
+  "citacao": "Começou manejando o novo recurso formal da sonata-forma com tanto gênio que lembra, às vezes, Beethoven.",
+  "pagina": "87"
+ },
+ {
+  "k": "1743-handel-te-deum-de-dettingen",
+  "citacao": "[…] o Te Deum de Dettingen (1743), celebrando uma vitória das armas inglesas, é a mais poderosa das obras litúrgicas do mestre.",
+  "pagina": "61"
+ },
+ {
+  "k": "1744-bach-o-cravo-bem-temperado-ii",
+  "citacao": "É o manual da técnica do instrumento, seu breviário didático, e é a obra fundamental da harmonia moderna. Mas aqueles 48 prelúdios e fugas também são modelos de escritura polifônica no piano […].",
+  "pagina": "76"
+ },
+ {
+  "k": "1744-carl-philipp-emanuel-bach-sonatas-para-piano-dedicadas-",
+  "citacao": "No entanto, nos seus movimentos lentos já é inconfundível o espírito sentimental do pré-romantismo. Carl Philipp Emanuel Bach também foi, à sua maneira, um gênio.",
+  "pagina": "87"
+ },
+ {
   "k": "1747-bach-das-musikalisch-opfer-oferenda-musical",
   "citacao": "[…] elaboração exaustiva, em várias formas instrumentais, de um tema que o Rei Frederico II da Prússia tinha proposto ao mestre, quando da sua visita em Potsdam.",
   "pagina": "79"
  },
  {
+  "k": "1747-handel-judas-maccabaeus",
+  "citacao": "Judas Maccabaeus (1747) é epopéia bélica e hino de triunfo, caso raro de alta música que se tornou popular.",
+  "pagina": "65"
+ },
+ {
   "k": "1750-bach-die-kunst-der-fuge-arte-da-fuga",
   "citacao": "O monumento da sua arte polifônica. Um único tema é explorado para fornecer todas as formas possíveis do gênero “Fuga” […]",
   "pagina": "79"
+ },
+ {
+  "k": "1750-domenico-scarlatti-sonates-et-suites",
+  "citacao": "Na verdade, são muito difíceis; a maior parte só pode ser tocada por virtuoses consumados.",
+  "pagina": "54"
+ },
+ {
+  "k": "1755-haydn-quartetos-para-cordas-op-1",
+  "citacao": "Abandonada está a teoria de que Haydn teria “inventado”, primeiro, o quarteto, ampliando-o depois para a sinfonia.",
+  "pagina": "93"
  },
  {
   "k": "1762-gluck-orfeo-ed-euridice",
