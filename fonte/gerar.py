@@ -9,6 +9,8 @@ for o in obras:
     assert len(set(ids)) == len(ids), ('gravação repetida', o['k'])
     # A página só abre endereços https; as revistas atendem nos dois.
     for g in o.get('g', []):
+        for l in g['spotify']:
+            l['rotulo'] = (l.get('rotulo') or '').replace('_', ' ')
         for f in g.get('fontes', []):
             if (f.get('url') or '').startswith('http://'):
                 f['url'] = 'https://' + f['url'][7:]

@@ -1325,9 +1325,39 @@
   "pagina": "213"
  },
  {
+  "k": "1859-berlioz-les-troyens",
+  "citacao": "[…] grandiosa ópera […], que tem momentos dignos de Gluck; e outros trechos que, entre todos os compositores, só o próprio Berlioz soube escrever. Mas essa obra também é desigual. Certas frases retóricas lembram a vizinhança da “Grande Ópera”, de Meyerbeer.",
+  "pagina": "176"
+ },
+ {
+  "k": "1859-gounod-faust-marguerite",
+  "citacao": "Não convém pensar no Faust de Goethe; tentativa de escrever música “alemã” para o público parisiense não poderia dar resultado satisfatório. Mas tampouco convém desprezar as melodias elegantes, a verve dos ritmos, a seriedade de certas cenas.",
+  "pagina": "223"
+ },
+ {
   "k": "1859-wagner-tristan-und-isolde-tristao-e-isolda",
   "citacao": "Tristão e Isolda é a transfiguração musical do Amor, da Morte e do Nada, do Nihil no fundo do Universo, que esse mago soube fazer ouvir: as harmonias trágicas das esferas.",
   "pagina": "213"
+ },
+ {
+  "k": "1864-brahms-quinteto-para-piano-e-cordas-em-fa-menor-op-34",
+  "citacao": "[…] o mais belo exemplo do gênero depois do Quinteto de Schumann; mais viril do que este último, com inesquecíveis temas folclóricos no melancólico movimento lento e no jovialíssimo Scherzo.",
+  "pagina": "240"
+ },
+ {
+  "k": "1866-smetana-a-noiva-vendida",
+  "citacao": "[…] a música é intimamente nacional, folclórica no melhor sentido da palavra; e é elaborada com uma arte consumada que em certos trechos (notadamente na abertura) lembra Mozart.",
+  "pagina": "189"
+ },
+ {
+  "k": "1867-wagner-die-meistersinger-von-nuernberg-os-mestres-canto",
+  "citacao": "É um quadro encantador, intimamente romântico, da velha Alemanha idílica […] em cujo centro se encontra, porém, o personagem de Hans Sachs, auto-retrato do mestre e expressão de sua resignação dolorosa. É o pendant de Tristão e Isolda.",
+  "pagina": "213"
+ },
+ {
+  "k": "1867-verdi-don-carlos",
+  "citacao": "Ninguém parece ter notado, na época, a grandiosa força da caracterização psicológica dos personagens; a crítica só registrou: “Verdi no caminho da Grande Ópera histórica de Meyerbeer.”",
+  "pagina": "229"
  },
  {
   "k": "1868-brahms-ein-deutsches-requiem-um-requiem-alemao",
@@ -1335,9 +1365,49 @@
   "pagina": "240"
  },
  {
+  "k": "1868-brahms-von-ewiger-liebe-do-amor-para-sempre",
+  "citacao": "[…] talvez seja o maior canto de Brahms; até o antibrahmsiano Hugo Wolf não lhe recusou a admiração.",
+  "pagina": "240"
+ },
+ {
+  "k": "1869-brahms-rhapsodie",
+  "citacao": "Expressão de desesperos consolados também é a Rhapsodie (1869), escrita para voz de contralto, coro masculino e orquestra; a letra é um dos maiores poemas de Goethe (“Harzreise im Winter”); e a música é digna do poema.",
+  "pagina": "240"
+ },
+ {
+  "k": "1869-wagner-siegfried",
+  "citacao": "As tempestades cromáticas de Tristão pertenciam ao passado. A obra, completada em 1869, é romântica quanto ao assunto—a mocidade do herói—e mais conservadora quanto à música.",
+  "pagina": "214"
+ },
+ {
+  "k": "1871-verdi-aida",
+  "citacao": "É admirável, em Aida (1871), a síntese de melodia italiana e de um exotismo discreto que só fortalece os contornos da invenção melódica; a síntese é conseguida através do novo papel, quase sinfônico, da orquestra […].",
+  "pagina": "229"
+ },
+ {
+  "k": "1871-duparc-invitation-au-voyage",
+  "citacao": "Geralmente e merecidamente conhecida é L’Invitation au voyage (letra de Baudelaire; 1871), grave e patética meditação lírica.",
+  "pagina": "249"
+ },
+ {
+  "k": "1873-brahms-variacoes-sobre-um-tema-de-haydn",
+  "citacao": "Brahms encontrou o tema, uma das melodias mais gloriosas em toda a música, numa obra camerística de Haydn […]; a forma da variação é empregada com suprema mestria e todas as artes contrapontísticas.",
+  "pagina": "241"
+ },
+ {
+  "k": "1873-mussorgsky-tableaux-dune-exposition",
+  "citacao": "[…] inspirados por uma exposição de desenhos do arquiteto Viktor Hartmann: são peças poéticas, realistas, humorísticas ou patéticas, de linhas melódicas originalíssimas, ritmos irresistíveis, modos estranhos como saídos da memória atávica da gente russa.",
+  "pagina": "194–195"
+ },
+ {
   "k": "1874-wagner-goetterdaemmerung-crepusculo-dos-deuses",
   "citacao": "[…] a tragédia do fim apocalíptico do antigo mundo germânico, é ruidosa por fora, mas serena por dentro.",
   "pagina": "214"
+ },
+ {
+  "k": "1874-bruckner-sinfonia-n-o-4-em-mi-bemol-maior",
+  "citacao": "O público prefere a Sinfonia n.º 4 […], denominada Romântica; talvez porque Bruckner admitiu um “programa” poético, bastante infantil aliás, que o teria inspirado; e assim se facilita a compreensão.",
+  "pagina": "218"
  },
  {
   "k": "1874-verdi-requiem",
@@ -1353,6 +1423,11 @@
   "k": "1875-bizet-carmen",
   "citacao": "Pois Carmen foi exaltada como “a obra-prima anti-Wagner”: mediterrânea, luminosa e artisticamente leve, em oposição ao drama musical nórdico, nebuloso e pesado.",
   "pagina": "225"
+ },
+ {
+  "k": "1875-mussorgsky-cancoes-e-dancas-da-morte",
+  "citacao": "Os quatro lieds do ciclo Canções e Danças da Morte (1875) são das obras mais perfeitas do compositor, sobretudo o Trepak e O General. A melodia […] surge diretamente do ritmo das palavras faladas.",
+  "pagina": "195"
  },
  {
   "k": "1882-wagner-parsifal",
